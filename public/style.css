@@ -28,7 +28,7 @@ a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
-.wrap{width:min(1056px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
 .soft{color:var(--soft)}
 .small{font-size:14px}
 .red{--accent:var(--red)}.blue{--accent:var(--blue)}.plum{--accent:var(--plum)}
@@ -241,11 +241,8 @@ dialog ul,.prose ul{padding-left:20px;list-style:disc;display:grid;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* The drawings' pencil versions are dark lines on white, so flip them for dark mode. */
-:root[data-theme=dark] :is(.wash,.scene,.long) img:not(.colour){filter:invert(.895)}
-
 /* The lamp. Pull its string to switch between light and dark. It hangs from under the header. */
-.lamp{position:fixed;z-index:4;top:var(--header,64px);right:max(4px,calc(50% - 632px));width:84px;height:190px;pointer-events:none;clip-path:inset(0 -300px -400px -400px);view-transition-name:lamp}
+.lamp{position:fixed;z-index:4;top:var(--header,64px);right:max(4px,calc(50% - 700px));width:84px;height:190px;pointer-events:none;clip-path:inset(0 -300px -400px -400px);view-transition-name:lamp}
 .lamp .hang{position:absolute;inset:0;transition:transform .5s cubic-bezier(.3,0,.2,1)}
 .lamp.up .hang{transform:translateY(-92px)}
 .lamp svg{position:absolute;inset:0;overflow:visible}
@@ -271,5 +268,101 @@ dialog ul,.prose ul{padding-left:20px;list-style:disc;display:grid;gap:8px}
 ::view-transition-new(lamp){animation:none}
 
 /* Leave room beside the lamp where there is no spare margin. */
-@media(max-width:1250px) and (min-width:761px){.js .hero{padding-right:64px}}
+@media(max-width:1390px) and (min-width:761px){.js :is(.hero,.opening){padding-right:72px}}
 @media(max-width:760px){.js .hero h1,.js .hero .lead{padding-right:64px}}
+
+/* Pictures start pale and gain colour. */
+.mono{filter:grayscale(1) contrast(.6) brightness(1.3)}
+:root[data-theme=dark] .mono{filter:grayscale(1) contrast(.8) brightness(.5)}
+
+/* Compact layout */
+section{padding-top:clamp(32px,4vw,48px)}
+.head{margin-bottom:18px}
+.opening{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding-top:24px}
+.opening .hello{width:auto;margin:0;flex-direction:column;align-items:flex-start;gap:16px}
+.opening h1{font-size:clamp(30px,3.5vw,44px);line-height:1.12}
+.opening .word{display:table}
+.scene{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible}
+.tile{position:relative;overflow:hidden;border-radius:20px}
+.tile img{width:100%}
+.motion .story{height:270vh;margin-top:16px}
+.motion .rows{min-height:min(66dvh,480px);padding:0 calc(60% + 28px) 0 0;align-content:space-evenly}
+.motion .rows .wash{width:60%;top:0;transform:none;height:100%}
+.rows .wash{border-radius:20px}
+.motion .rows .wash img{width:100%;height:100%;object-fit:cover}
+.row a{font-size:18px}
+.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tools li{grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px;border-radius:20px;background:var(--panel)}
+.tools .wash{border-radius:14px}
+.tools h3{font-size:16px}
+.tools p{font-size:14px;line-height:1.45}
+.motion .journey{height:auto;margin:0;padding-top:clamp(32px,4vw,48px)}
+.motion .journey .hold{position:static;height:auto;display:block}
+.motion .view{height:auto;aspect-ratio:1200/260}
+.view{border-radius:20px}
+.stops{margin-top:14px;gap:14px}
+.motion .stops .more-text{opacity:1}
+.stops p{font-size:14px;line-height:1.45}
+.pair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;padding-top:clamp(32px,4vw,48px)}
+.box{padding:24px;border-radius:20px;background:var(--panel);display:grid;gap:10px;align-content:start}
+.box>div{display:grid;gap:10px;justify-items:start}
+footer{margin-top:32px;padding-block:16px}
+.hero{padding-block:24px 8px;gap:40px}
+.hero .wash,.case .hero .wash{border-radius:20px}
+.facts{gap:14px}
+.facts a{border:0;border-radius:20px;background:var(--panel);padding:16px 20px}
+.jobs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.jobs article{padding:20px;border-radius:20px;background:var(--panel);align-content:start}
+.jobs ul{gap:4px;font-size:15px;line-height:1.5}
+.path{grid-template-columns:210px minmax(0,1fr);gap:28px}
+.cards{gap:14px}
+.card{border-radius:20px;padding:18px}
+.study .wash{width:calc(100% + 36px);margin:-18px -18px 14px}
+.cards.two{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1020px){
+  .tools,.cards.two,.stops{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jobs{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  .opening,.pair,.path{grid-template-columns:minmax(0,1fr);gap:20px}
+  .pair{gap:14px}
+  .scene{margin:0;gap:8px}
+  .tile{border-radius:14px}
+  .motion .story{height:230vh}
+  .motion .rows{min-height:0;padding:calc(62.5vw - 8px) 0 0}
+  .motion .rows .wash{width:100%;height:auto}
+  .tools{gap:10px}
+  .tools li{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tools .wash{width:64px}
+  .motion .view{aspect-ratio:auto;height:150px}
+  .motion .stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0}
+  .motion .stops li{padding-top:10px}
+  .motion .stops li>*{position:static;opacity:1}
+  .cards.two,.facts{gap:10px}
+}
+.box{scroll-margin-top:80px}
+@media(min-width:761px){
+  .hero{padding-bottom:0}
+  .hero+.wrap{margin-top:14px}
+  .hero .wash{aspect-ratio:16/10}.hero .wash img{height:100%;object-fit:cover}
+  .tile{aspect-ratio:3/4.3}.tile img{height:100%;object-fit:cover}
+  .motion .story{margin-top:20px}
+  .motion .story .hold{align-items:flex-start;padding-top:20px}
+  .motion .rows{min-height:min(100dvh - 180px,660px)}
+}
+
+/* Pictures have no background: the glass floats on the page. The grey version fades out exactly where colour fades in. */
+.wash,.tile,.view,.hero .wash,.case .hero .wash,.tools .wash{border-radius:0;background:none}
+:root:not(.motion) .mono{opacity:0}
+.motion .mono{
+  -webkit-mask-image:linear-gradient(100deg,transparent calc(var(--p)*130% - 30%),#000 calc(var(--p)*130%));
+  mask-image:linear-gradient(100deg,transparent calc(var(--p)*130% - 30%),#000 calc(var(--p)*130%))}
+.motion .scene .mono{--p:0;transition:--p 1.5s cubic-bezier(.4,0,.3,1)}
+.motion .scene .tile:has(.on) .mono{--p:1}
+.scene{gap:20px}
+.study .wash{width:100%;margin:0 0 14px}
+.motion .rows .wash img,.hero .wash img,.tile img{object-fit:contain}
+@media(min-width:761px){.motion .rows{min-height:min(100dvh - 180px,680px)}}
+@media(max-width:760px){.scene{gap:12px}}
+.pair.one{grid-template-columns:minmax(0,1fr)}
+@media(min-width:761px){.one .box{grid-template-columns:1fr auto;align-items:center}.one .box>div{grid-auto-flow:column;align-items:center;gap:20px}}

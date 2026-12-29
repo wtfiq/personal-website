@@ -9,7 +9,7 @@ A portfolio in plain HTML, CSS and a little JavaScript, with nothing to build.
 | `public/work/` | One page for each case study |
 | `public/style.css` | The look, including the colours at the top |
 | `public/app.js` | Phone menu, clock, scroll animations, the lamp, project filters and pop-ups |
-| `public/images/` | Drawings |
+| `public/images/` | Profile photo and the 3D glass pictures |
 
 ## Change the content
 
@@ -19,15 +19,15 @@ A portfolio in plain HTML, CSS and a little JavaScript, with nothing to build.
 - **Experience:** each entry in `work.html` has an `<article>`, a link in the list and a platform in the drawing, all in the same order. The journey in `index.html` lists the same places, oldest first.
 - **Counting numbers:** `data-count` is the number to count to. The text inside is what it ends on.
 
-## Drawings and motion
+## Pictures and motion
 
-Each drawing has two files: `name-line.svg` in pencil, and `name.svg` in colour on top. The page paints the colour in as you scroll. For a photo, use a black and white copy as the first image.
+Each picture is one see-through WebP file, used twice: a grey copy (`class="mono"`) with the colour copy (`class="colour"`) on top. The page fades from grey to colour as you scroll. To swap a picture, replace its file in `public/images/`, keeping a transparent background so it blends in with the lamp on or off.
 
 ## Light and dark
 
 The lamp under the header switches between light and dark when its string is pulled. A tap, or Enter or Space, pulls it too. The first visit follows the device's own setting, and after that the site remembers the choice. Both sets of colours are at the top of `style.css`.
 
-People whose device asks for reduced motion get the same content, fully painted and without the scrolling effects.
+People whose device asks for reduced motion get the same content, in full colour and without the scrolling effects.
 
 ## See it on your computer
 

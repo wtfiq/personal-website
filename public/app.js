@@ -116,20 +116,15 @@ if (motion) {
     });
   }
 
-  // Journey: move along the drawing, then pull back to show all of it (on wide screens).
+  // Journey: gain colour, stop by stop, as it scrolls into view. On phones it also moves sideways.
   const journey = $('.journey');
   if (journey) {
     const view = $('.view', journey), long = $('.long', journey), stops = $$('.stops li', journey);
-    follow(progress(journey, 0.12), at => {
-      const w = view.clientWidth, h = view.clientHeight, natural = w / 5;
-      const big = Math.max(1, h / natural);
-      const pan = clamp((at - 0.14) / 0.66), back = w < 640 ? 0 : clamp((at - 0.84) / 0.14);
-      const ease = back * back * (3 - 2 * back);
-      const k = big + (1 - big) * ease;
-      const x = -(big * w - w) * pan * (1 - ease), y = (h - natural * k) * (ease ? 0.5 : 0);
-      long.style.transform = `translate(${x}px,${y}px) scale(${k})`;
-      long.style.setProperty('--p', clamp(at / 0.8).toFixed(3));
-      const now = Math.min(stops.length - 1, Math.floor(clamp(at / 0.8) * stops.length));
+    follow(() => clamp((innerHeight * 0.92 - view.getBoundingClientRect().top) / (innerHeight * 0.6)), at => {
+      const w = view.clientWidth, big = Math.max(1, view.clientHeight / (w * 260 / 1200));
+      long.style.transform = `translateX(${-(big - 1) * w * at}px) scale(${big})`;
+      long.style.setProperty('--p', at.toFixed(3));
+      const now = Math.min(stops.length - 1, Math.floor(at * stops.length));
       stops.forEach((s, i) => s.classList.toggle('now', i === now));
     });
   }
@@ -141,7 +136,7 @@ if (jobs.length) {
   const links = $$('.rail a'), plats = $$('.plat'), walker = $('.walker'), body = $('.walker .body');
   const spots = plats.map(p => $('.face-top', p).getAttribute('d').match(/-?\d+/g).map(Number)).map(d => [d[0], d[1] + 13]);
   const tones = jobs.map(j => `var(--${j.classList[0]})`);
-  let now = -1, here = spots[0], walk = 0;
+  let now = -1, here = spots[0], walk = 0, chosen = 0, until = 0;
   const go = to => {
     cancelAnimationFrame(walk);
     if (!motion) { here = to; walker.setAttribute('transform', `translate(${to})`); return; }
@@ -157,7 +152,11 @@ if (jobs.length) {
   };
   const read = () => {
     let next = 0;
-    jobs.forEach((job, i) => { if (job.getBoundingClientRect().top < innerHeight * 0.4) next = i; });
+    const box = $('.jobs').getBoundingClientRect(), tops = jobs.map(job => job.getBoundingClientRect().top);
+    // Side by side, roles are stepped through by how far the section has been read.
+    if (tops[0] === tops[1]) next = Math.min(jobs.length - 1, Math.floor(clamp((innerHeight * 0.25 - box.top) / box.height) * jobs.length));
+    else tops.forEach((top, i) => { if (top < innerHeight * 0.4) next = i; });
+    if (performance.now() < until) next = chosen;
     if (next === now) return;
     now = next;
     [links, plats, jobs].forEach(set => set.forEach((el, i) => el.style.setProperty('--accent', tones[i])));
@@ -166,6 +165,7 @@ if (jobs.length) {
     jobs.forEach((j, i) => j.classList.toggle('now', i === now));
     go(spots[now]);
   };
+  links.forEach((link, i) => link.addEventListener('click', () => { chosen = i; until = performance.now() + 1200; read(); }));
   addEventListener('scroll', read, { passive: true });
   addEventListener('resize', read);
   read();
