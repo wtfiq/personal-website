@@ -10,18 +10,18 @@
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="top">
     <div class="wrap">
-      <a class="me" href="#main"><img src="images/me.svg" alt="" width="34" height="34"><span>Afiq Azmi<small>Senior Network and Security Analyst</small></span></a>
+      <a class="me" href="index.html"><img src="images/me.svg" alt="" width="34" height="34"><span>Afiq Azmi<small>Senior Network and Security Analyst</small></span></a>
       <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
       <nav class="menu" id="menu" aria-label="Main">
         <ul>
-          <li><a href="#work">Work</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="work.html">Work</a></li>
+          <li><a href="index.html#about">About</a></li>
         </ul>
         <span class="clock" data-city="Selangor" data-zone="Asia/Kuala_Lumpur"></span>
         <a class="pill" href="#contact">Get in touch</a>
@@ -30,203 +30,82 @@
   </header>
 
   <main id="main">
-    <div class="wrap hero">
-      <div class="copy">
-        <h1>I keep networks running and secure.</h1>
-        <p class="lead">I'm Afiq, a Senior Network and Security Analyst looking after enterprise networks across Malaysia and Thailand.</p>
-        <p class="soft">Firewalls, wireless, LAN, WAN and data center work, in multi-vendor environments.</p>
-        <div class="act"><a class="pill" href="#contact">Get in touch</a><a class="link" href="#work">See my work</a></div>
+    <section class="wrap opening">
+      <div class="hello">
+        <img class="face" src="images/me.svg" alt="" width="112" height="112">
+        <div>
+          <h1><span class="word red">Connected.</span> <span class="word plum">Protected.</span> <span class="word blue">Always on.</span></h1>
+          <p class="lead">I'm Afiq, a Senior Network and Security Analyst. I keep enterprise networks running and secure across Malaysia and Thailand.</p>
+          <div class="act"><a class="pill" href="#contact">Get in touch</a><a class="link" href="work.html">See my work</a></div>
+        </div>
       </div>
-      <img src="images/hero.svg" alt="" width="560" height="420">
-    </div>
-
-    <div class="wrap">
-      <ul class="facts">
-        <li><a class="red" href="work/data-center-consolidation.html"><b>500+</b><span>servers in a data center consolidation</span><span class="small soft">Data center consolidation</span></a></li>
-        <li><a class="blue" href="work/sd-wan.html"><b>70%</b><span>better network performance and reliability</span><span class="small soft">SD-WAN migration</span></a></li>
-        <li><a class="plum" href="work/teleworker.html"><b>2,500+</b><span>employees given secure remote access</span><span class="small soft">Teleworker solution</span></a></li>
-      </ul>
-    </div>
-
-    <section class="wrap" id="work">
-      <div class="head"><h2>Case studies</h2><p class="soft">Three larger projects, and what came of them.</p></div>
-      <ul class="cards">
-        <li class="card study red">
-          <img src="images/data-center.svg" alt="" width="480" height="300">
-          <h3><span class="t">Data center consolidation</span></h3>
-          <p>Bringing 500+ servers and 200+ network devices into one consolidated data center setup.</p>
-          <p><b>Outcome:</b> 99.9% uptime during the migration, with zero critical incidents.</p>
-          <a class="link" href="work/data-center-consolidation.html" aria-label="Read the case study: Data center consolidation">Read the case study</a>
-        </li>
-        <li class="card study blue">
-          <img src="images/sd-wan.svg" alt="" width="480" height="300">
-          <h3><span class="t">SD-WAN migration</span></h3>
-          <p>Leading an enterprise move from a traditional MPLS network to Cisco Meraki SD-WAN.</p>
-          <p><b>Outcome:</b> performance and reliability improved by 70%, with better visibility and control.</p>
-          <a class="link" href="work/sd-wan.html" aria-label="Read the case study: SD-WAN migration">Read the case study</a>
-        </li>
-        <li class="card study plum">
-          <img src="images/teleworker.svg" alt="" width="480" height="300">
-          <h3><span class="t">Teleworker solution</span></h3>
-          <p>Secure, reliable remote access for employees across the country.</p>
-          <p><b>Outcome:</b> 2,500+ employees can work remotely under strict security standards.</p>
-          <a class="link" href="work/teleworker.html" aria-label="Read the case study: Teleworker solution">Read the case study</a>
-        </li>
-      </ul>
+      <!-- The drawing has one colour layer for each word in the heading. -->
+      <div class="scene">
+        <img src="images/scene-line.svg" alt="" width="1140" height="364">
+        <img class="colour" src="images/scene-1.svg" alt="" width="1140" height="364">
+        <img class="colour" src="images/scene-2.svg" alt="" width="1140" height="364">
+        <img class="colour" src="images/scene-3.svg" alt="" width="1140" height="364">
+      </div>
     </section>
 
-    <!-- data-type decides which filters show a card; use one or more of security, wireless, infrastructure. -->
-    <section class="wrap">
-      <div class="head"><h2>More projects</h2><p class="soft">Security, wireless and infrastructure work.</p></div>
-      <div class="filters" role="group" aria-label="Filter projects" hidden>
-          <button class="pill" data-type="all" aria-pressed="true">All</button>
-          <button class="pill" data-type="security" aria-pressed="false">Security</button>
-          <button class="pill" data-type="wireless" aria-pressed="false">Wireless</button>
-          <button class="pill" data-type="infrastructure" aria-pressed="false">Infrastructure</button>
-      </div>
-      <p class="count small soft" aria-live="polite"></p>
-      <ul class="cards two" id="projects">
-        <li class="card" data-type="security">
-          <p class="small">Security</p>
-          <h3>Firewall refresh and upgrade</h3>
-          <p>Replacing existing firewall systems with next-generation ones.</p>
-          <button class="link open" aria-haspopup="dialog" aria-label="View details: Firewall refresh and upgrade">View details</button>
-          <dialog aria-labelledby="name-firewall">
-            <header><h2 id="name-firewall">Firewall refresh and upgrade</h2><button class="close" aria-label="Close">&times;</button></header>
-            <div class="body">
-              <p class="soft">Replacing existing firewall systems with next-generation ones.</p>
-              <ul>
-                <li>Assessed the existing firewall systems and identified gaps and vulnerabilities.</li>
-                <li>Researched and evaluated new firewall technologies.</li>
-                <li>Developed project plans, timelines and budgets with vendors.</li>
-                <li>Strengthened security with next-generation features such as IPS, Active Directory policies and VPN.</li>
-                <li>Worked with network engineers, security analysts and IT operations.</li>
-              </ul>
-            </div>
-          </dialog>
-        </li>
-        <li class="card" data-type="security">
-          <p class="small">Security</p>
-          <h3>OT network security across 7 plants</h3>
-          <p>Stronger security for the operational technology network of a manufacturer.</p>
-          <button class="link open" aria-haspopup="dialog" aria-label="View details: OT network security across 7 plants">View details</button>
-          <dialog aria-labelledby="name-ot">
-            <header><h2 id="name-ot">OT network security across 7 plants</h2><button class="close" aria-label="Close">&times;</button></header>
-            <div class="body">
-              <p class="soft">Stronger security for the operational technology network of a manufacturer.</p>
-              <ul>
-                <li>Helped configure network devices for a more secure OT environment.</li>
-                <li>Worked with third-party support to diagnose and troubleshoot issues along the way.</li>
-                <li>Helped enforce and monitor IT security policies.</li>
-              </ul>
-            </div>
-          </dialog>
-        </li>
-        <li class="card" data-type="wireless">
-          <p class="small">Wireless</p>
-          <h3>Wireless for new and existing buildings</h3>
-          <p>Wireless design and rollout, from concept to support.</p>
-          <button class="link open" aria-haspopup="dialog" aria-label="View details: Wireless for new and existing buildings">View details</button>
-          <dialog aria-labelledby="name-wireless">
-            <header><h2 id="name-wireless">Wireless for new and existing buildings</h2><button class="close" aria-label="Close">&times;</button></header>
-            <div class="body">
-              <p class="soft">Wireless design and rollout, from concept to support.</p>
-              <ul>
-                <li>Led design concepts for new systems and documented the technical design.</li>
-                <li>Advised operations on fitting new systems into the existing infrastructure.</li>
-                <li>Handled first-line troubleshooting, and corrected or escalated issues to meet service levels.</li>
-                <li>Negotiated and managed vendor contracts and service agreements.</li>
-              </ul>
-            </div>
-          </dialog>
-        </li>
-        <li class="card" data-type="infrastructure wireless">
-          <p class="small">Infrastructure, Wireless</p>
-          <h3>Network setup for a training academy</h3>
-          <p>Switching, wireless, CCTV and speakers for a company academy.</p>
-          <button class="link open" aria-haspopup="dialog" aria-label="View details: Network setup for a training academy">View details</button>
-          <dialog aria-labelledby="name-academy">
-            <header><h2 id="name-academy">Network setup for a training academy</h2><button class="close" aria-label="Close">&times;</button></header>
-            <div class="body">
-              <p class="soft">Switching, wireless, CCTV and speakers for a company academy.</p>
-              <ul>
-                <li>Designed, configured and set up the network, wireless, CCTV and speakers.</li>
-                <li>Coordinated the work across several departments.</li>
-                <li>Worked with vendors and purchasing to procure the equipment.</li>
-              </ul>
-            </div>
-          </dialog>
-        </li>
-      </ul>
-      <div class="more" hidden><button class="pill plain">Show all</button></div>
-    </section>
-
-    <!-- Each role has an article, a link in the list and a stop circle, all in the same order. -->
-    <section class="wrap" id="experience">
-      <div class="head"><h2>Experience and education</h2><p class="soft">Most recent first.</p></div>
-      <div class="path">
-        <nav class="rail" aria-label="Experience and education">
-          <svg viewBox="0 0 230 150" aria-hidden="true"><path d="M40 132C90 150 200 134 170 104S70 92 120 62 170 52 196 24" fill="none" stroke="#c9ccd2" stroke-width="2" stroke-dasharray="5 5"/><circle class="stop" cx="196" cy="24" r="7" fill="#fff" stroke="#5a5e66" stroke-width="2"/><circle class="stop" cx="120" cy="62" r="7" fill="#fff" stroke="#5a5e66" stroke-width="2"/><circle class="stop" cx="170" cy="104" r="7" fill="#fff" stroke="#5a5e66" stroke-width="2"/><circle class="stop" cx="40" cy="132" r="7" fill="#fff" stroke="#5a5e66" stroke-width="2"/><g class="dot" style="transform:translate(196px,24px)"><circle r="12" fill="#2746cf"/><circle r="4" fill="#fff"/></g></svg>
-          <ol>
-            <li><a href="#job-1">Accenture</a></li>
-            <li><a href="#job-2">McDonald's Malaysia</a></li>
-            <li><a href="#job-3">Hartalega NGC</a></li>
-            <li><a href="#job-4">Universiti Malaysia Pahang</a></li>
+    <!-- On scroll this stays in place while each project is painted in turn. -->
+    <section class="story" id="work">
+      <div class="hold">
+        <div class="wrap">
+          <div class="title"><h2>Steady networks. Real projects.</h2><a class="link" href="work.html">All work</a></div>
+          <ol class="rows">
+            <li class="red">
+              <div class="row"><a href="work/data-center-consolidation.html">Data center consolidation</a><p><span class="vh">500+</span><span aria-hidden="true" data-count="500">500+</span> servers brought together, with zero critical incidents.</p></div>
+              <span class="wash "><img src="images/data-center-line.svg" alt="" width="480" height="300"><img class="colour" src="images/data-center.svg" alt="" width="480" height="300"></span>
+            </li>
+            <li class="blue">
+              <div class="row"><a href="work/sd-wan.html">SD-WAN migration</a><p><span class="vh">70%</span><span aria-hidden="true" data-count="70">70%</span> better network performance and reliability after moving from MPLS to Cisco Meraki.</p></div>
+              <span class="wash "><img src="images/sd-wan-line.svg" alt="" width="480" height="300"><img class="colour" src="images/sd-wan.svg" alt="" width="480" height="300"></span>
+            </li>
+            <li class="plum">
+              <div class="row"><a href="work/teleworker.html">Teleworker solution</a><p><span class="vh">2,500+</span><span aria-hidden="true" data-count="2500">2,500+</span> employees nationwide given secure remote access.</p></div>
+              <span class="wash "><img src="images/teleworker-line.svg" alt="" width="480" height="300"><img class="colour" src="images/teleworker.svg" alt="" width="480" height="300"></span>
+            </li>
+            <li class="blue">
+              <div class="row"><a href="work.html#projects">OT network security</a><p><span class="vh">7</span><span aria-hidden="true" data-count="7">7</span> plants with stronger security on their operational technology network.</p></div>
+              <span class="wash "><img src="images/plants-line.svg" alt="" width="480" height="300"><img class="colour" src="images/plants.svg" alt="" width="480" height="300"></span>
+            </li>
+            <li class="red">
+              <div class="row"><a href="work.html#projects">Wireless for new and existing buildings</a><p>Wireless design and rollout, from concept to support.</p></div>
+              <span class="wash "><img src="images/wireless-line.svg" alt="" width="480" height="300"><img class="colour" src="images/wireless.svg" alt="" width="480" height="300"></span>
+            </li>
           </ol>
-        </nav>
-        <div class="jobs">
-          <article id="job-1">
-            <p class="small soft">Aug 2025 - Present</p>
-            <h3>Accenture</h3>
-            <p>Senior Network and Security Analyst, Infrastructure and Service</p>
-            <ul>
-              <li>Manage network infrastructure across Malaysia and Thailand, with 99%+ uptime.</li>
-              <li>Administer firewall platforms from several vendors, including security policies and rules.</li>
-              <li>Deploy and maintain wireless networks across multiple sites.</li>
-              <li>Patch and update network devices, and fix identified vulnerabilities.</li>
-              <li>Monitor network health to catch issues before they affect operations.</li>
-              <li>Provide Tier 2/3 support, resolving escalated incidents.</li>
-            </ul>
-          </article>
-          <article id="job-2">
-            <p class="small soft">Sep 2023 - Aug 2025</p>
-            <h3>McDonald's Malaysia</h3>
-            <p>IT Network and Security Associate, Digital and IT</p>
-            <ul>
-              <li>Patched and updated systems to protect against known vulnerabilities.</li>
-              <li>Supported compliance with standards such as PCI DSS.</li>
-              <li>Planned and carried out network changes under change management policies.</li>
-              <li>Gave project teams technical advice on hardware, software and network needs.</li>
-              <li>Worked with vendors on procurement, and kept their deliverables on schedule and up to standard.</li>
-            </ul>
-          </article>
-          <article id="job-3">
-            <p class="small soft">Oct 2020 - Sep 2023</p>
-            <h3>Hartalega NGC</h3>
-            <p>Infra Support Engineer, IT Infrastructure</p>
-            <ul>
-              <li>Managed the IT and OT (operational technology) networks on site.</li>
-              <li>Supervised a team of 10 supervisors and 2 engineers, leading project planning and delivery.</li>
-              <li>Troubleshot network performance and made changes to improve efficiency and capacity.</li>
-              <li>Supported annual business plans and CAPEX and OPEX forecasts.</li>
-            </ul>
-          </article>
-          <article id="job-4">
-            <p class="small soft">Feb 2016 - Oct 2020</p>
-            <h3>Universiti Malaysia Pahang</h3>
-            <p>Bachelor's Degree in Computer Science (Software Engineering and Networking) with Honours</p>
-            <ul>
-              <li>Best of the Best Award, Creation, Innovation, Technology and Research Exposition (CITReX) 2020.</li>
-              <li>Gold medal, CITReX 2020.</li>
-            </ul>
-          </article>
         </div>
       </div>
     </section>
 
-    <section class="wrap end">
-      <h2>What I work with</h2>
-      <dl class="info"><dt>Firewalls</dt><dd>Fortigate, Check Point, Palo Alto, Juniper</dd><dt>Networks</dt><dd>Cisco, Cisco Meraki, Ruckus wireless</dd><dt>Monitoring</dt><dd>PRTG, SolarWinds</dd><dt>Practice</dt><dd>Change management, PCI DSS, vendor management</dd></dl>
+    <section class="wrap">
+      <div class="head"><h2>What I work with</h2><p class="soft">The platforms and practices I use day to day.</p></div>
+      <ul class="tools">
+          <li><span class="wash reveal"><img src="images/firewall-line.svg" alt="" width="120" height="120"><img class="colour" src="images/firewall.svg" alt="" width="120" height="120"></span><div><h3>Firewalls</h3><p class="soft">Fortigate, Check Point, Palo Alto and Juniper.</p></div></li>
+          <li><span class="wash reveal"><img src="images/network-line.svg" alt="" width="120" height="120"><img class="colour" src="images/network.svg" alt="" width="120" height="120"></span><div><h3>Networks and wireless</h3><p class="soft">Cisco, Cisco Meraki and Ruckus.</p></div></li>
+          <li><span class="wash reveal"><img src="images/monitor-line.svg" alt="" width="120" height="120"><img class="colour" src="images/monitor.svg" alt="" width="120" height="120"></span><div><h3>Monitoring</h3><p class="soft">PRTG and SolarWinds, to catch issues early.</p></div></li>
+          <li><span class="wash reveal"><img src="images/checklist-line.svg" alt="" width="120" height="120"><img class="colour" src="images/checklist.svg" alt="" width="120" height="120"></span><div><h3>Ways of working</h3><p class="soft">Change management, PCI DSS and vendor management.</p></div></li>
+      </ul>
+    </section>
+
+    <!-- On scroll this moves along the drawing, one stop at a time. -->
+    <section class="journey" id="journey">
+      <div class="hold">
+        <div class="wrap">
+          <div class="title"><h2>From campus to two countries.</h2><a class="link" href="work.html#experience">Full experience</a></div>
+          <div class="view"><div class="long">
+            <img src="images/journey-line.svg" alt="" width="2000" height="400">
+            <img class="colour" src="images/journey.svg" alt="" width="2000" height="400">
+          </div></div>
+          <ol class="stops">
+            <li class="red"><h3>Universiti Malaysia Pahang</h3><p class="small soft">2016 - 2020</p><p class="more-text">A degree in software engineering and networking.</p></li>
+            <li class="blue"><h3>Hartalega NGC</h3><p class="small soft">2020 - 2023</p><p class="more-text">IT and OT networks on site, and a team of 12 to supervise.</p></li>
+            <li class="red"><h3>McDonald's Malaysia</h3><p class="small soft">2023 - 2025</p><p class="more-text">Network and security, change management and PCI DSS.</p></li>
+            <li class="blue"><h3>Accenture</h3><p class="small soft">2025 - now</p><p class="more-text">Networks across Malaysia and Thailand.</p></li>
+          </ol>
+        </div>
+      </div>
     </section>
 
     <section class="wrap end" id="about">

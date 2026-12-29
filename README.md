@@ -4,18 +4,26 @@ A portfolio in plain HTML, CSS and a little JavaScript, with nothing to build.
 
 | File | What it is |
 |---|---|
-| `public/index.html` | The main page: introduction, results, case studies, more projects, experience, about, contact |
+| `public/index.html` | Home: opening scene, projects painted on scroll, tools, journey, about, contact |
+| `public/work.html` | Work: results, experience, case studies, more projects, contact |
 | `public/work/` | One page for each case study |
 | `public/style.css` | The look, including the colours at the top |
-| `public/app.js` | Phone menu, clock, project filters and pop-ups, and the experience marker |
-| `public/images/` | Drawings, and where your own images go |
+| `public/app.js` | Phone menu, clock, scroll animations, project filters and pop-ups |
+| `public/images/` | Drawings |
 
 ## Change the content
 
-- **Name, role and clock:** these are in the header of every page, so change them in `index.html` and in each file in `work/`.
-- **Case studies:** each has a card in `index.html` and a page in `work/`. To add one, copy both and point the card's link at the new page.
-- **More projects:** copy a card and give its pop-up title a new `id`, matched by `aria-labelledby`. `data-type` sets which filters show it: `security`, `wireless`, `infrastructure`, or several separated by spaces.
-- **Experience:** each entry has an `<article>`, a link in the list and a `stop` circle in the drawing, all in the same order.
+- **Name, role and clock:** these are in the header of every page, so change them in all of them.
+- **Case studies:** each has a card in `work.html`, an entry in the project list in `index.html` and a page in `work/`.
+- **More projects:** copy a card in `work.html` and give its pop-up title a new `id`, matched by `aria-labelledby`. `data-type` sets which filters show it: `security`, `wireless`, `infrastructure`, or several separated by spaces.
+- **Experience:** each entry in `work.html` has an `<article>`, a link in the list and a platform in the drawing, all in the same order. The journey in `index.html` lists the same places, oldest first.
+- **Counting numbers:** `data-count` is the number to count to. The text inside is what it ends on.
+
+## Drawings and motion
+
+Each drawing has two files: `name-line.svg` in pencil, and `name.svg` in colour on top. The page paints the colour in as you scroll. For a photo, use a black and white copy as the first image.
+
+People whose device asks for reduced motion get the same content, fully painted and without the scrolling effects.
 
 ## See it on your computer
 

@@ -36,11 +36,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .link:hover{text-decoration-thickness:2px}
 
 /* Header */
-.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid transparent}
-.top.stuck{border-color:var(--line)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
+.top.stuck{border-color:var(--line);background:rgb(255 255 255/.92);backdrop-filter:blur(10px)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px}
 .me{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.3;font-weight:500;font-size:15px}
-.me img{width:34px;height:34px;border-radius:50%}
+.me img{flex:none;width:34px;height:34px;border-radius:50%}
 .me small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
 .menu{display:flex;align-items:center;gap:28px;flex:1}
 .menu ul{list-style:none;padding:0;display:flex;gap:26px;margin-inline:auto}
@@ -73,14 +73,17 @@ section{padding-block:clamp(48px,7vw,88px) 0}
 .path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 56px}
 .rail{position:sticky;top:96px;align-self:start}
 .rail svg{display:block;width:100%;max-width:230px;margin-bottom:16px}
-.rail .dot{transition:transform .5s ease}
+.plat path{fill:#fff;stroke:#a9adb5;stroke-width:1.3;stroke-linejoin:round;transition:fill .4s}
+.plat.on .face-top{fill:var(--accent)}
+.plat.on .side{fill:color-mix(in srgb,var(--accent) 70%,#000)}
 .rail ol{list-style:none;padding:0}
 .rail a{display:flex;align-items:center;min-height:44px;padding-left:18px;border-left:2px solid var(--line);text-decoration:none;font-size:15px;color:var(--soft)}
 .rail a:hover{color:var(--ink)}
-.rail a[aria-current]{color:var(--blue);border-color:var(--blue);font-weight:600}
+.rail a[aria-current]{color:var(--accent);border-color:var(--accent);font-weight:600}
 .jobs{display:grid;gap:64px}
 .jobs article{display:grid;gap:4px;scroll-margin-top:110px}
-.jobs h3{font-size:19px}
+.jobs h3{font-size:19px;transition:color .3s}
+.jobs article.now h3{color:var(--accent)}
 .jobs ul{padding-left:20px;margin-top:10px;display:grid;gap:8px;color:var(--soft)}
 
 /* Cards */
@@ -94,7 +97,7 @@ section{padding-block:clamp(48px,7vw,88px) 0}
 .card h3 .t{color:var(--accent)}
 .study{position:relative;overflow:hidden;transition:border-color .2s}
 .study:hover{border-color:var(--ink)}
-.study img{width:calc(100% + 44px);max-width:none;margin:-22px -22px 18px}
+.study .wash{width:calc(100% + 44px);max-width:none;margin:-22px -22px 18px;aspect-ratio:8/5;border-radius:0}
 .study .link::after{content:"";position:absolute;inset:0}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
 .filters [aria-pressed=false]{background:#fff;color:var(--soft);border-color:var(--line)}
@@ -103,12 +106,82 @@ section{padding-block:clamp(48px,7vw,88px) 0}
 .more{display:flex;justify-content:center;margin-top:28px}
 
 dialog{width:min(680px,100% - 32px);max-height:85dvh;padding:0;border:0;border-radius:16px;color:inherit}
+dialog[open],dialog[open]::backdrop{animation:appear .18s ease-out}
+@keyframes appear{from{opacity:0}}
 dialog::backdrop{background:rgb(20 21 25/.5)}
 dialog header{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 28px;border-bottom:1px solid var(--line)}
 dialog .body{padding:24px 28px 32px;display:grid;gap:20px}
 .close{flex:none;width:44px;height:44px;border:0;background:none;font-size:28px;line-height:1;margin-right:-12px}
 .info{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 16px}
 .info dt{color:var(--soft)}
+
+/* Drawings: a pencil version with the coloured one on top. --p runs from 0 (pencil) to 1 (painted). */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wash,.scene{display:block;position:relative;overflow:hidden}
+.wash img{width:100%}
+.colour{position:absolute;inset:0;width:100%}
+@property --p{syntax:"<number>";inherits:true;initial-value:1}
+.motion .colour{
+  -webkit-mask-image:linear-gradient(100deg,#000 calc(var(--p)*130% - 30%),transparent calc(var(--p)*130%));
+  mask-image:linear-gradient(100deg,#000 calc(var(--p)*130% - 30%),transparent calc(var(--p)*130%))}
+.motion .reveal{--p:0;transition:--p 1.2s cubic-bezier(.3,0,.2,1)}
+.motion .reveal.seen{--p:1}
+.motion .draw{animation:draw 2.4s cubic-bezier(.45,0,.3,1) .3s both}
+@keyframes draw{from{--p:0}to{--p:1}}
+
+/* Home: opening */
+.opening{padding-top:clamp(20px,4vw,40px)}
+.hello{display:flex;align-items:center;gap:32px;width:min(700px,100%);margin:0 auto clamp(24px,4vw,40px)}
+.hello>div{display:grid;gap:10px}
+.face{flex:none;width:112px;height:112px;border-radius:50%;transform-origin:0 0}
+.flying .face{position:relative;z-index:6;will-change:transform}
+.flying .me img{visibility:hidden}
+.flying .locked .face{visibility:hidden!important}
+.flying .locked .me img{visibility:visible!important}
+.word{display:inline-block;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:color .4s,background-size .7s}
+.word.on{color:var(--accent);background-size:100% 2px}
+.scene img:first-child{width:100%}
+.motion .scene .colour{--p:0;transition:--p 1.5s cubic-bezier(.4,0,.3,1)}
+.motion .scene .colour.on{--p:1}
+
+/* Home: projects painted on scroll. Without motion it is a plain list with a drawing for each. */
+.title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;margin-bottom:20px}
+.rows{list-style:none;padding:0;display:grid;gap:32px}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 40px;align-items:center}
+.row a{font-weight:600;font-size:17px;text-decoration:none}
+.row a:hover{text-decoration:underline}
+.row p{color:var(--soft)}
+.rows .wash,.view{border-radius:14px}
+.motion .story{height:440vh;padding:0;margin-top:48px}
+.motion .hold{position:sticky;top:64px;height:calc(100dvh - 64px);display:flex;align-items:center}
+.motion .rows{position:relative;gap:0;min-height:max(330px,min(31vw,355px));align-content:start;padding-top:20px;padding-right:calc(55% + 24px)}
+.motion .rows li{display:block}
+.motion .row{position:relative;padding:9px 0 9px 18px;border-left:2px solid var(--line)}
+.motion .row::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:calc(var(--p)*100%);background:var(--accent);opacity:0}
+.motion .now .row::before{opacity:1}
+.motion .now .row a{color:var(--accent)}
+.motion .row p{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .4s}
+.motion .now .row p{max-height:120px;opacity:1}
+.motion .rows .wash{position:absolute;right:0;top:50%;width:55%;transform:translateY(-50%);opacity:0;transition:opacity .35s}
+.motion .rows .now .wash{opacity:1}
+
+.tools{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
+.tools li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;align-items:center}
+
+/* Home: the journey, moving sideways on scroll */
+.long{position:relative;transform-origin:0 0}
+.long img:first-child{width:100%}
+.view{overflow:hidden}
+.stops{list-style:none;padding:0;margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stops li{border-top:2px solid var(--line);padding-top:12px}
+.motion .journey{height:380vh;padding:0;margin-top:48px}
+.motion .journey .wrap{overflow:clip}
+.motion .view{height:min(44dvh,420px)}
+.motion .long{will-change:transform}
+.motion .stops li{transition:border-color .3s}
+.motion .stops .now{border-color:var(--accent)}
+.motion .stops .more-text{opacity:0;transition:opacity .4s}
+.motion .stops .now .more-text{opacity:1}
 
 /* Closing */
 .end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px}
@@ -118,7 +191,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 3
 
 /* Case study pages */
 .case .hero h1{color:var(--accent)}
-.case .hero img{border-radius:14px}
+.case .hero .wash{border-radius:14px}
 .prose{width:min(680px,100% - 40px);margin-inline:auto;display:grid;gap:16px}
 .prose h2{margin-top:32px}
 .prose h2:first-child{margin-top:0}
@@ -134,9 +207,27 @@ dialog ul,.prose ul{padding-left:20px;list-style:disc;display:grid;gap:8px}
   .js .menu li a{min-height:64px;font-size:22px;color:var(--ink);border-bottom:1px solid var(--line)}
   .js .menu .clock{display:block}
   html:not(.js) .top .wrap{flex-wrap:wrap;padding-block:10px}
+  html:not(.js) .menu{flex:1 0 100%;flex-wrap:wrap}
   .hero,.end,.path{grid-template-columns:minmax(0,1fr)}
   .facts{grid-template-columns:minmax(0,1fr);gap:24px}
   .cards,.cards.two{grid-template-columns:minmax(0,1fr);gap:16px}
   .rail{position:static}
+  .hello{flex-direction:column;align-items:flex-start;gap:16px}
+  .face{width:84px;height:84px}
+  .scene{margin-inline:-20px}
+  .rows li,.tools{grid-template-columns:minmax(0,1fr)}
+  .motion .rows{padding:calc(62.5vw + 4px) 0 0;min-height:0}
+  .motion .rows .wash{top:0;width:100%;transform:none}
+  .motion .row{padding-block:6px}
+  .motion .story .hold{align-items:flex-start;padding-top:16px}
+  .title{margin-bottom:8px}
+  .tools li{grid-template-columns:72px minmax(0,1fr)}
+  .stops{grid-template-columns:minmax(0,1fr);gap:16px}
+  .motion .view{height:min(40dvh,300px)}
+  .motion .stops{position:relative;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-bottom:130px}
+  .motion .stops li{padding:0}
+  .motion .stops li>*{position:absolute;left:0;right:0;opacity:0;transition:opacity .3s}
+  .motion .stops h3{top:16px}.motion .stops .small{top:40px}.motion .stops .more-text{top:64px}
+  .motion .stops .now>*{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
