@@ -10,16 +10,12 @@ A portfolio in plain HTML, CSS and a little JavaScript, with nothing to build.
 | `public/app.js` | Phone menu, clock, project filters and pop-ups, and the experience marker |
 | `public/images/` | Drawings, and where your own images go |
 
-## Add your content
+## Change the content
 
-Search for `EDIT` in the HTML files to find each place with placeholder text.
-
-- **Name, photo and clock:** these are in the header of every page, so change them in `index.html` and in each file in `work/`. Set the clock with `data-city` and `data-zone`, for example `data-zone="Europe/London"`.
+- **Name, role and clock:** these are in the header of every page, so change them in `index.html` and in each file in `work/`.
 - **Case studies:** each has a card in `index.html` and a page in `work/`. To add one, copy both and point the card's link at the new page.
-- **More projects:** copy a card and give its pop-up title a new `id`, matched by `aria-labelledby`. `data-type` sets which filters show it: `design`, `development`, `brand`, or several separated by spaces.
-- **Experience:** each role has an `<article>`, a link in the list and a `stop` circle in the drawing, all in the same order.
-
-Before you share the site, delete the two lines marked `DRAFT` in every page: the notice at the top, and the tag that asks search engines not to list it.
+- **More projects:** copy a card and give its pop-up title a new `id`, matched by `aria-labelledby`. `data-type` sets which filters show it: `security`, `wireless`, `infrastructure`, or several separated by spaces.
+- **Experience:** each entry has an `<article>`, a link in the list and a `stop` circle in the drawing, all in the same order.
 
 ## See it on your computer
 
