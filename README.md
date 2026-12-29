@@ -9,7 +9,7 @@ A portfolio in plain HTML, CSS and a little JavaScript, with nothing to build.
 | `public/work/` | One page for each case study |
 | `public/style.css` | The look, including the colours at the top |
 | `public/app.js` | Phone menu, clock, scroll animations, the lamp, project filters and pop-ups |
-| `public/images/` | Profile photo and the 3D glass pictures |
+| `public/images/` | Profile photo and the sketch pictures |
 
 ## Change the content
 
@@ -21,7 +21,9 @@ A portfolio in plain HTML, CSS and a little JavaScript, with nothing to build.
 
 ## Pictures and motion
 
-Each picture is one see-through WebP file, used twice: a grey copy (`class="mono"`) with the colour copy (`class="colour"`) on top. The page fades from grey to colour as you scroll. To swap a picture, replace its file in `public/images/`, keeping a transparent background so it blends in with the lamp on or off.
+Each picture has two see-through WebP files of the same size: `name-line.webp`, a fine line drawing, and `name.webp`, the same drawing in colour on top. The page sweeps the colour across the lines as you scroll. To swap a picture, replace both files in `public/images/`.
+
+The sketches are based on illustrations from [ManyPixels](https://www.manypixels.co/gallery), which are free to use without credit but may not be resold or shared as a pack.
 
 ## Light and dark
 
