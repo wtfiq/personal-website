@@ -8,7 +8,14 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>
+    // Runs before the page shows, so it never flashes the wrong theme.
+    document.documentElement.classList.add('js');
+    document.documentElement.dataset.theme = (() => {
+      try { const saved = localStorage.getItem('theme'); if (saved) return saved; } catch {}
+      return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -53,7 +60,7 @@
       <div class="head"><h2>Experience and education</h2><p class="soft">Most recent first.</p></div>
       <div class="path">
         <nav class="rail" aria-label="Experience and education">
-          <svg viewBox="0 0 244 205" aria-hidden="true"><path d="M178 46 92 88l58 48-92 40" fill="none" stroke="#c9ccd2" stroke-width="2" stroke-dasharray="3 5"/><g class="plat"><path class="side" d="M152 46v9l26 13 26-13v-9z"/><path class="face-top" d="M178 33l26 13-26 13-26-13z"/></g><g class="plat"><path class="side" d="M66 88v9l26 13 26-13v-9z"/><path class="face-top" d="M92 75l26 13-26 13-26-13z"/></g><g class="plat"><path class="side" d="M124 136v9l26 13 26-13v-9z"/><path class="face-top" d="M150 123l26 13-26 13-26-13z"/></g><g class="plat"><path class="side" d="M32 176v9l26 13 26-13v-9z"/><path class="face-top" d="M58 163l26 13-26 13-26-13z"/></g><text x="208" y="38" font-size="11" fill="#5a5e66">2025</text><text x="2" y="202" font-size="11" fill="#5a5e66">2016</text><g class="walker" transform="translate(178 46)"><ellipse cx="0" cy="1" rx="8" ry="3.5" fill="#3d0f20" opacity=".25"/><g class="body"><path d="M-7 0v-13a7 7 0 0 1 14 0V0z" fill="#3d0f20"/><path d="M-7-6H7v-7a7 7 0 0 0-14 0z" fill="#f9c62f"/><circle cx="0" cy="-25" r="6.5" fill="#d99a72"/><path d="M-7-26a7 7 0 0 1 14 0c-4-3-9-3-14 0z" fill="#3d0f20"/></g></g></svg>
+          <svg viewBox="0 0 244 205" aria-hidden="true"><path d="M178 46 92 88l58 48-92 40" fill="none" stroke="#c9ccd2" stroke-width="2" stroke-dasharray="3 5"/><g class="plat"><path class="side" d="M152 46v9l26 13 26-13v-9z"/><path class="face-top" d="M178 33l26 13-26 13-26-13z"/></g><g class="plat"><path class="side" d="M66 88v9l26 13 26-13v-9z"/><path class="face-top" d="M92 75l26 13-26 13-26-13z"/></g><g class="plat"><path class="side" d="M124 136v9l26 13 26-13v-9z"/><path class="face-top" d="M150 123l26 13-26 13-26-13z"/></g><g class="plat"><path class="side" d="M32 176v9l26 13 26-13v-9z"/><path class="face-top" d="M58 163l26 13-26 13-26-13z"/></g><text x="208" y="38" font-size="11" fill="currentColor">2025</text><text x="2" y="202" font-size="11" fill="currentColor">2016</text><g class="walker" transform="translate(178 46)"><ellipse cx="0" cy="1" rx="8" ry="3.5" fill="#3d0f20" opacity=".25"/><g class="body"><path d="M-7 0v-13a7 7 0 0 1 14 0V0z" fill="#3d0f20"/><path d="M-7-6H7v-7a7 7 0 0 0-14 0z" fill="#f9c62f"/><circle cx="0" cy="-25" r="6.5" fill="#d99a72"/><path d="M-7-26a7 7 0 0 1 14 0c-4-3-9-3-14 0z" fill="#3d0f20"/></g></g></svg>
           <ol>
             <li><a href="#job-1">Accenture</a></li>
             <li><a href="#job-2">McDonald's Malaysia</a></li>

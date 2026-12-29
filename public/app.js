@@ -140,7 +140,7 @@ const jobs = $$('.jobs article');
 if (jobs.length) {
   const links = $$('.rail a'), plats = $$('.plat'), walker = $('.walker'), body = $('.walker .body');
   const spots = plats.map(p => $('.face-top', p).getAttribute('d').match(/-?\d+/g).map(Number)).map(d => [d[0], d[1] + 13]);
-  const tones = jobs.map(j => getComputedStyle(j).getPropertyValue('--accent'));
+  const tones = jobs.map(j => `var(--${j.classList[0]})`);
   let now = -1, here = spots[0], walk = 0;
   const go = to => {
     cancelAnimationFrame(walk);
@@ -204,4 +204,137 @@ if (grid) {
     box.onclick = e => { if (e.target === box) box.close(); };
     box.addEventListener('close', () => document.body.classList.remove('locked'));
   });
+}
+
+// The lamp: pull the string to switch between light and dark.
+{
+  const root = document.documentElement;
+  const lamp = document.createElement('div');
+  lamp.className = 'lamp';
+  lamp.innerHTML = `<div class="hang"><div class="glow"></div><div class="hint">Pull me</div>
+    <svg viewBox="0 0 84 190" aria-hidden="true"><g class="swing">
+      <path class="wire" d="M42-400V34" stroke-width="2.5"/>
+      <circle class="bulb" cx="42" cy="66" r="10"/>
+      <path class="shade" d="M12 66a30 32 0 0 1 60 0z"/><path class="shade-dark" d="M48 34.700a30 32 0 0 1 24 31.300H56a50 50 0 0 0-8-31.300z"/>
+      <rect class="cap" x="36" y="28" width="12" height="8" rx="2"/>
+      <path class="rope"/><circle class="bead" r="6"/>
+    </g></svg>
+    <button type="button" role="switch" aria-label="Lamp: light mode" title="Pull the string"></button></div>`;
+  document.body.append(lamp);
+  const swing = $('.swing', lamp), rope = $('.rope', lamp), bead = $('.bead', lamp), grip = $('button', lamp);
+  const START = [58, 66], REST = [58, 108], ENOUGH = 34, FAR = 84;
+
+  const isLight = () => root.dataset.theme === 'light';
+  const show = theme => { root.dataset.theme = theme; grip.setAttribute('aria-checked', theme === 'light'); };
+  show(root.dataset.theme);
+  const remember = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+  try { if (localStorage.getItem('lamp-used')) lamp.classList.add('used'); } catch {}
+
+  const flip = async () => {
+    const theme = isLight() ? 'dark' : 'light', off = theme === 'dark';
+    remember('theme', theme);
+    remember('lamp-used', '1');
+    lamp.classList.add('used');
+    if (calm.matches || !document.startViewTransition) return show(theme);
+    const b = $('.bulb', lamp).getBoundingClientRect();
+    const x = b.left + b.width / 2, y = Math.max(0, b.top + b.height / 2);
+    const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.toggle('going-dark', off);
+    const change = document.startViewTransition(() => show(theme));
+    try {
+      await change.ready;
+      const small = `circle(0px at ${x}px ${y}px)`, full = `circle(${far}px at ${x}px ${y}px)`;
+      root.animate({ clipPath: off ? [full, small] : [small, full] }, {
+        duration: 650, easing: off ? 'cubic-bezier(.5,0,.3,1)' : 'cubic-bezier(.3,0,.3,1)', fill: 'both',
+        pseudoElement: `::view-transition-${off ? 'old' : 'new'}(root)`,
+      });
+      await change.finished;
+    } catch {}
+    root.classList.remove('going-dark');
+  };
+
+  // A small spring simulation: x and y are how far the bead is from rest, a is the lamp's tilt.
+  let x = 0, y = 0, a = 0, vx = 0, vy = 0, va = 0, held = false, frame = 0, last = 0;
+  const draw = () => {
+    const bx = REST[0] + x, by = REST[1] + y;
+    const slack = held ? 0 : Math.min(8, Math.abs(vy) * 0.01) * Math.sign(x || 1);
+    rope.setAttribute('d', `M${START}Q${(START[0] + bx) / 2 + slack} ${(START[1] + by) / 2} ${bx} ${by}`);
+    bead.setAttribute('cx', bx);
+    bead.setAttribute('cy', by);
+    swing.setAttribute('transform', `rotate(${a} 42 0)`);
+    grip.style.transform = `translate(${x - a}px,${y}px)`;
+  };
+  const step = now => {
+    let left = Math.min(0.04, (now - last) / 1000);
+    last = now;
+    for (; left > 0; left -= 0.004) {
+      if (!held) {
+        vx += (-160 * x - 5 * vx) * 0.004; x += vx * 0.004;
+        vy += (-520 * y - 13 * vy) * 0.004; y += vy * 0.004;
+      }
+      const lean = held ? -x * 0.12 : 0;
+      va += (70 * (lean - a) - 2.4 * va) * 0.004; a += va * 0.004;
+    }
+    draw();
+    const still = !held && Math.abs(x) + Math.abs(y) + Math.abs(a) < 0.05 && Math.abs(vx) + Math.abs(vy) + Math.abs(va) < 0.5;
+    if (still) { x = y = a = vx = vy = va = 0; draw(); frame = 0; } else frame = requestAnimationFrame(step);
+  };
+  const wake = () => { if (!frame && !calm.matches) { last = performance.now(); frame = requestAnimationFrame(step); } };
+  const release = pulled => {
+    held = false;
+    if (calm.matches) { x = y = 0; draw(); }
+    else { va += pulled ? (x < 0 ? -55 : 55) : 0; wake(); }
+    if (pulled) flip();
+  };
+
+  let from = null, dragged = false, pulling = false;
+  grip.addEventListener('pointerdown', e => {
+    if (e.button || pulling) return;
+    from = [e.clientX, e.clientY];
+    dragged = false;
+    grip.setPointerCapture(e.pointerId);
+  });
+  grip.addEventListener('pointermove', e => {
+    if (!from) return;
+    const dx = e.clientX - from[0], dy = e.clientY - from[1];
+    if (!dragged && Math.hypot(dx, dy) < 5) return;
+    dragged = held = true;
+    // The string gives easily at first, then resists.
+    y = FAR * (1 - Math.exp(-Math.max(0, dy) / FAR));
+    x = 34 * Math.tanh(dx / 60);
+    vx = vy = 0;
+    if (calm.matches) draw(); else wake();
+  });
+  const letGo = e => {
+    if (!from) return;
+    from = null;
+    if (dragged) release(e.type === 'pointerup' && y > ENOUGH);
+  };
+  grip.addEventListener('pointerup', letGo);
+  grip.addEventListener('pointercancel', letGo);
+  // A tap, or Enter or Space, pulls the string for you.
+  grip.addEventListener('click', () => {
+    if (dragged) { dragged = false; return; }
+    if (pulling) return;
+    if (calm.matches) { flip(); return; }
+    pulling = held = true;
+    const start = performance.now();
+    const tug = now => {
+      const k = Math.min(1, (now - start) / 220);
+      y = 46 * k * k * (3 - 2 * k);
+      wake();
+      if (k < 1) requestAnimationFrame(tug); else { pulling = false; release(true); }
+    };
+    requestAnimationFrame(tug);
+  });
+
+  // Further down the page the lamp tucks up, leaving the end of the string to pull.
+  const tuck = () => {
+    lamp.style.setProperty('--header', `${top_.offsetHeight - 1}px`);
+    lamp.classList.toggle('up', scrollY > 90);
+  };
+  addEventListener('scroll', tuck, { passive: true });
+  addEventListener('resize', tuck);
+  tuck();
+  draw();
 }

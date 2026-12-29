@@ -8,7 +8,7 @@ A portfolio in plain HTML, CSS and a little JavaScript, with nothing to build.
 | `public/work.html` | Work: results, experience, case studies, more projects, contact |
 | `public/work/` | One page for each case study |
 | `public/style.css` | The look, including the colours at the top |
-| `public/app.js` | Phone menu, clock, scroll animations, project filters and pop-ups |
+| `public/app.js` | Phone menu, clock, scroll animations, the lamp, project filters and pop-ups |
 | `public/images/` | Drawings |
 
 ## Change the content
@@ -22,6 +22,10 @@ A portfolio in plain HTML, CSS and a little JavaScript, with nothing to build.
 ## Drawings and motion
 
 Each drawing has two files: `name-line.svg` in pencil, and `name.svg` in colour on top. The page paints the colour in as you scroll. For a photo, use a black and white copy as the first image.
+
+## Light and dark
+
+The lamp under the header switches between light and dark when its string is pulled. A tap, or Enter or Space, pulls it too. The first visit follows the device's own setting, and after that the site remembers the choice. Both sets of colours are at the top of `style.css`.
 
 People whose device asks for reduced motion get the same content, fully painted and without the scrolling effects.
 

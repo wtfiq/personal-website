@@ -5,7 +5,14 @@
   color-scheme:light;
   --bg:#fff; --ink:#1a1b1f; --soft:#5a5e66; --line:#dfe1e5;
   /* One accent per project, used for its title and highlights. */
-  --red:#b8321c; --blue:#2746cf; --plum:#7a2338;
+  --red:#a8492f; --blue:#2f5c88; --plum:#86405a;
+  --sheet:#fff; --panel:#f3f1f0; --hover:#3a3c43; --veil:rgb(255 255 255/.92);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#1b1a1f; --ink:#f3eee8; --soft:#b0abb5; --line:#3a3740;
+  --red:#eda388; --blue:#9cc0e2; --plum:#e6a5bb;
+  --sheet:#27252c; --panel:#2a282f; --hover:#d9d3cb; --veil:rgb(27 26 31/.92);
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
@@ -26,18 +33,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .small{font-size:14px}
 .red{--accent:var(--red)}.blue{--accent:var(--blue)}.plum{--accent:var(--plum)}
 .skip{position:absolute;left:-999px}
-.skip:focus{left:16px;top:16px;background:#fff;padding:12px 16px;z-index:9}
+.skip:focus{left:16px;top:16px;background:var(--bg);padding:12px 16px;z-index:9}
 
-.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-size:15px;font-weight:500;text-decoration:none}
-.pill:hover{background:#3a3c43}
-.pill.plain{background:#fff;color:var(--ink)}
-.pill.plain:hover{background:#f1f2f4}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:15px;font-weight:500;text-decoration:none}
+.pill:hover{background:var(--hover)}
+.pill.plain{background:var(--bg);color:var(--ink)}
+.pill.plain:hover{background:var(--panel)}
 .link{display:inline-block;padding:8px 0;background:none;border:0;font-size:15px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .link:hover{text-decoration-thickness:2px}
 
 /* Header */
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s,background .2s}
-.top.stuck{border-color:var(--line);background:rgb(255 255 255/.92);backdrop-filter:blur(10px)}
+.top.stuck{border-color:var(--line);background:var(--veil);backdrop-filter:blur(10px)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px}
 .me{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.3;font-weight:500;font-size:15px}
 .me img{flex:none;width:34px;height:34px;border-radius:50%}
@@ -73,7 +80,9 @@ section{padding-block:clamp(48px,7vw,88px) 0}
 .path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 56px}
 .rail{position:sticky;top:96px;align-self:start}
 .rail svg{display:block;width:100%;max-width:230px;margin-bottom:16px}
-.plat path{fill:#fff;stroke:#a9adb5;stroke-width:1.3;stroke-linejoin:round;transition:fill .4s}
+.rail text{fill:var(--soft)}
+.walker path:first-child{fill:#5d5468}
+.plat path{fill:var(--bg);stroke:#a9adb5;stroke-width:1.3;stroke-linejoin:round;transition:fill .4s}
 .plat.on .face-top{fill:var(--accent)}
 .plat.on .side{fill:color-mix(in srgb,var(--accent) 70%,#000)}
 .rail ol{list-style:none;padding:0}
@@ -100,12 +109,12 @@ section{padding-block:clamp(48px,7vw,88px) 0}
 .study .wash{width:calc(100% + 44px);max-width:none;margin:-22px -22px 18px;aspect-ratio:8/5;border-radius:0}
 .study .link::after{content:"";position:absolute;inset:0}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.filters [aria-pressed=false]{background:#fff;color:var(--soft);border-color:var(--line)}
+.filters [aria-pressed=false]{background:var(--bg);color:var(--soft);border-color:var(--line)}
 .filters [aria-pressed=false]:hover{border-color:var(--ink);color:var(--ink)}
 .count{margin-bottom:16px}
 .more{display:flex;justify-content:center;margin-top:28px}
 
-dialog{width:min(680px,100% - 32px);max-height:85dvh;padding:0;border:0;border-radius:16px;color:inherit}
+dialog{width:min(680px,100% - 32px);max-height:85dvh;padding:0;border:0;border-radius:16px;color:inherit;background:var(--sheet)}
 dialog[open],dialog[open]::backdrop{animation:appear .18s ease-out}
 @keyframes appear{from{opacity:0}}
 dialog::backdrop{background:rgb(20 21 25/.5)}
@@ -231,3 +240,36 @@ dialog ul,.prose ul{padding-left:20px;list-style:disc;display:grid;gap:8px}
   .motion .stops .now>*{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* The drawings' pencil versions are dark lines on white, so flip them for dark mode. */
+:root[data-theme=dark] :is(.wash,.scene,.long) img:not(.colour){filter:invert(.895)}
+
+/* The lamp. Pull its string to switch between light and dark. It hangs from under the header. */
+.lamp{position:fixed;z-index:4;top:var(--header,64px);right:max(4px,calc(50% - 632px));width:84px;height:190px;pointer-events:none;clip-path:inset(0 -300px -400px -400px);view-transition-name:lamp}
+.lamp .hang{position:absolute;inset:0;transition:transform .5s cubic-bezier(.3,0,.2,1)}
+.lamp.up .hang{transform:translateY(-92px)}
+.lamp svg{position:absolute;inset:0;overflow:visible}
+.lamp .shade{fill:#d9775a}.lamp .shade-dark{fill:#b4573f}.lamp .cap,.lamp .wire{fill:#5d5468;stroke:#5d5468}
+.lamp .bulb{fill:#ffe9b8}
+.lamp .rope{fill:none;stroke:#a08a7c;stroke-width:2;stroke-linecap:round}
+.lamp .bead{fill:#f2c477;stroke:#b98a45;stroke-width:1.5}
+.lamp .glow{position:absolute;left:42px;top:66px;width:520px;height:520px;margin:-260px;border-radius:50%;background:radial-gradient(closest-side,rgb(246 200 120/.34),rgb(246 200 120/.12) 45%,transparent);transition:opacity .4s}
+.lamp.up .glow{opacity:0}
+:root[data-theme=dark] .lamp .glow{opacity:0}
+:root[data-theme=dark] .lamp .bulb{fill:#6d6676}
+:root[data-theme=dark] .lamp .shade{fill:#a65e49}:root[data-theme=dark] .lamp .shade-dark{fill:#7f4537}
+.lamp button{position:absolute;left:36px;top:80px;width:44px;height:58px;padding:0;border:0;background:none;pointer-events:auto;touch-action:none;cursor:grab}
+.lamp button:active{cursor:grabbing}
+.lamp .hint{position:absolute;left:58px;top:120px;transform:translateX(-50%);font-size:13px;white-space:nowrap;color:var(--soft);transition:opacity .3s}
+.lamp.up .hint,.lamp.used .hint{opacity:0}
+
+/* Light spreads from the bulb, or shrinks back into it. */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+.going-dark::view-transition-old(root){z-index:1}
+.going-dark::view-transition-new(root){z-index:0}
+::view-transition-old(lamp){display:none}
+::view-transition-new(lamp){animation:none}
+
+/* Leave room beside the lamp where there is no spare margin. */
+@media(max-width:1250px) and (min-width:761px){.js .hero{padding-right:64px}}
+@media(max-width:760px){.js .hero h1,.js .hero .lead{padding-right:64px}}
