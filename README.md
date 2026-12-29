@@ -8,7 +8,7 @@ A portfolio in plain HTML, CSS and a little JavaScript, with nothing to build.
 | `public/work.html` | Work: results, experience, case studies, more projects, contact |
 | `public/work/` | One page for each case study |
 | `public/style.css` | The look, including the colours at the top |
-| `public/app.js` | Phone menu, clock, scroll animations, the lamp, project filters and pop-ups |
+| `public/app.js` | Phone menu, clock, scroll animations, the dark mode switch, project filters and pop-ups |
 | `public/favicon.png` | The still tab icon |
 | `public/images/` | Profile photo and the sketch pictures |
 
@@ -30,7 +30,7 @@ The browser tab shows a mask in glowing red dots. `app.js` moves a scan line ove
 
 ## Light and dark
 
-The lamp under the header switches between light and dark when its string is pulled. A tap, or Enter or Space, pulls it too. The first visit follows the device's own setting, and after that the site remembers the choice. Both sets of colours are at the top of `style.css`.
+The switch in the header slides a moon over the sun for dark mode, and away again for light. Click it, tap it, drag the moon, or press Enter or Space. Inspired by a [toggle by Sergi Zal](https://x.com/sergizal/status/2137166712927592644); the code and the moon picture here are our own. The first visit follows the device's own setting, and after that the site remembers the choice. Both sets of colours are at the top of `style.css`.
 
 People whose device asks for reduced motion get the same content, in full colour and without the scrolling effects.
 

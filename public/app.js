@@ -206,137 +206,168 @@ if (grid) {
   });
 }
 
-// The lamp: pull the string to switch between light and dark.
+// The sky switch: the moon slides over the sun for dark mode, and away again for light.
 {
   const root = document.documentElement;
-  const lamp = document.createElement('div');
-  lamp.className = 'lamp';
-  lamp.innerHTML = `<div class="hang"><div class="glow"></div><div class="hint">Pull me</div>
-    <svg viewBox="0 0 84 190" aria-hidden="true"><g class="swing">
-      <path class="wire" d="M42-400V34" stroke-width="2.5"/>
-      <circle class="bulb" cx="42" cy="66" r="10"/>
-      <path class="shade" d="M12 66a30 32 0 0 1 60 0z"/><path class="shade-dark" d="M48 34.700a30 32 0 0 1 24 31.300H56a50 50 0 0 0-8-31.300z"/>
-      <rect class="cap" x="36" y="28" width="12" height="8" rx="2"/>
-      <path class="rope"/><circle class="bead" r="6"/>
-    </g></svg>
-    <button type="button" role="switch" aria-label="Lamp: light mode" title="Pull the string"></button></div>`;
-  document.body.append(lamp);
-  const swing = $('.swing', lamp), rope = $('.rope', lamp), bead = $('.bead', lamp), grip = $('button', lamp);
-  const START = [58, 66], REST = [58, 108], ENOUGH = 34, FAR = 84;
+  const sky = document.createElement('button');
+  sky.className = 'sky';
+  sky.type = 'button';
+  sky.setAttribute('role', 'switch');
+  sky.setAttribute('aria-label', 'Dark mode');
+  sky.innerHTML = '<span class="track"></span><span class="night"></span><span class="sun"></span><span class="corona"></span><span class="moon"></span>';
+  burger.before(sky);
+  // On wide screens the switch sits at the end of the header, after the menu.
+  const wide = matchMedia('(min-width:761px)');
+  const seat = () => wide.matches ? menu.after(sky) : burger.before(sky);
+  const light = () => top_.style.setProperty('--sun', `${sky.offsetLeft + sky.offsetWidth - sky.offsetHeight / 2}px`);
+  wide.addEventListener('change', seat);
+  addEventListener('resize', light);
+  addEventListener('load', light);
+  seat();
+  light();
 
-  const isLight = () => root.dataset.theme === 'light';
-  const show = theme => { root.dataset.theme = theme; grip.setAttribute('aria-checked', theme === 'light'); };
+  const isDark = () => root.dataset.theme === 'dark';
+  const show = theme => {
+    root.dataset.theme = theme;
+    sky.setAttribute('aria-checked', theme === 'dark');
+    sky.title = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  };
   show(root.dataset.theme);
-  const remember = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-  try { if (localStorage.getItem('lamp-used')) lamp.classList.add('used'); } catch {}
 
-  const flip = async () => {
-    const theme = isLight() ? 'dark' : 'light', off = theme === 'dark';
-    remember('theme', theme);
-    remember('lamp-used', '1');
-    lamp.classList.add('used');
-    if (calm.matches || !document.startViewTransition) return show(theme);
-    const b = $('.bulb', lamp).getBoundingClientRect();
-    const x = b.left + b.width / 2, y = Math.max(0, b.top + b.height / 2);
-    const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    root.classList.toggle('going-dark', off);
-    const change = document.startViewTransition(() => show(theme));
-    try {
-      await change.ready;
-      const small = `circle(0px at ${x}px ${y}px)`, full = `circle(${far}px at ${x}px ${y}px)`;
-      root.animate({ clipPath: off ? [full, small] : [small, full] }, {
-        duration: 650, easing: off ? 'cubic-bezier(.5,0,.3,1)' : 'cubic-bezier(.3,0,.3,1)', fill: 'both',
-        pseudoElement: `::view-transition-${off ? 'old' : 'new'}(root)`,
-      });
-      await change.finished;
-    } catch {}
-    root.classList.remove('going-dark');
+  // k is where the moon is: 0 beside the sun, 1 covering it.
+  let k = isDark() ? 1 : 0, goal = k, slide = 0;
+  const place = () => top_.style.setProperty('--k', k.toFixed(4));
+  place();
+  const moveTo = (to, time) => {
+    cancelAnimationFrame(slide);
+    goal = to;
+    if (calm.matches) { k = to; place(); return; }
+    const from = k, start = performance.now();
+    const step = now => {
+      const t = clamp((now - start) / time), e = t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+      k = from + (to - from) * e;
+      place();
+      if (t < 1) slide = requestAnimationFrame(step);
+    };
+    slide = requestAnimationFrame(step);
   };
 
-  // A small spring simulation: x and y are how far the bead is from rest, a is the lamp's tilt.
-  let x = 0, y = 0, a = 0, vx = 0, vy = 0, va = 0, held = false, frame = 0, last = 0;
-  const draw = () => {
-    const bx = REST[0] + x, by = REST[1] + y;
-    const slack = held ? 0 : Math.min(8, Math.abs(vy) * 0.01) * Math.sign(x || 1);
-    rope.setAttribute('d', `M${START}Q${(START[0] + bx) / 2 + slack} ${(START[1] + by) / 2} ${bx} ${by}`);
-    bead.setAttribute('cx', bx);
-    bead.setAttribute('cy', by);
-    swing.setAttribute('transform', `rotate(${a} 42 0)`);
-    grip.style.transform = `translate(${x - a}px,${y}px)`;
+  // Sparks: they spiral out from the sun and cool from gold to violet. Run backwards, they return to it.
+  let space = null, flight = 0;
+  const LONG = 3400;
+  const tones = [[255, 232, 160], [255, 176, 84], [255, 112, 92], [226, 96, 190], [140, 124, 255], [214, 220, 255]];
+  const tone = t => {
+    const p = clamp(t) * (tones.length - 1.001), i = Math.floor(p), f = p - i;
+    return tones[i].map((c, n) => Math.round(c + (tones[i + 1][n] - c) * f));
   };
-  const step = now => {
-    let left = Math.min(0.04, (now - last) / 1000);
-    last = now;
-    for (; left > 0; left -= 0.004) {
-      if (!held) {
-        vx += (-160 * x - 5 * vx) * 0.004; x += vx * 0.004;
-        vy += (-520 * y - 13 * vy) * 0.004; y += vy * 0.004;
+  const land = () => { cancelAnimationFrame(flight); space?.remove(); space = null; sky.style.setProperty('--flare', 0); };
+  const fly = toDark => {
+    land();
+    space = document.createElement('canvas');
+    space.className = 'space';
+    const w = innerWidth, h = innerHeight, crisp = Math.min(2, devicePixelRatio), pen = space.getContext('2d');
+    space.width = w * crisp;
+    space.height = h * crisp;
+    pen.scale(crisp, crisp);
+    pen.lineCap = 'round';
+    document.body.append(space);
+    const far = Math.hypot(w, h);
+    const sparks = Array.from({ length: Math.round(clamp(w * h / 800, 480, 1400)) }, () => ({
+      angle: Math.random() * 6.283, born: Math.random() ** 1.4 * .34, reach: .1 + .95 * Math.random() ** .8,
+      life: .5 + .16 * Math.random(), turn: 2 + .8 * Math.random(), size: .6 + 1.1 * Math.random(),
+    }));
+    const start = performance.now();
+    const step = now => {
+      const t = (now - start) / LONG;
+      if (t >= 1) return land();
+      const time = toDark ? t : 1 - t, box = sky.getBoundingClientRect(), r = box.height * .45;
+      const x = box.right - box.height / 2, y = box.top + box.height / 2;
+      sky.style.setProperty('--flare', (Math.sin(Math.PI * clamp((time - .16) / .6)) ** .7 || 0).toFixed(3));
+      pen.clearRect(0, 0, w, h);
+      // Dusk: warm near the sun, slate further out.
+      const dusk = Math.sin(Math.PI * clamp((time - .06) / .42)) * .5;
+      if (dusk > 0) {
+        const wash = pen.createRadialGradient(x, y, 0, x, y, far * .8);
+        wash.addColorStop(0, `rgba(236,150,92,${dusk})`);
+        wash.addColorStop(.3, `rgba(132,98,122,${dusk * .8})`);
+        wash.addColorStop(1, `rgba(62,66,104,${dusk * .8})`);
+        pen.fillStyle = wash;
+        pen.fillRect(0, 0, w, h);
       }
-      const lean = held ? -x * 0.12 : 0;
-      va += (70 * (lean - a) - 2.4 * va) * 0.004; a += va * 0.004;
-    }
-    draw();
-    const still = !held && Math.abs(x) + Math.abs(y) + Math.abs(a) < 0.05 && Math.abs(vx) + Math.abs(vy) + Math.abs(va) < 0.5;
-    if (still) { x = y = a = vx = vy = va = 0; draw(); frame = 0; } else frame = requestAnimationFrame(step);
-  };
-  const wake = () => { if (!frame && !calm.matches) { last = performance.now(); frame = requestAnimationFrame(step); } };
-  const release = pulled => {
-    held = false;
-    if (calm.matches) { x = y = 0; draw(); }
-    else { va += pulled ? (x < 0 ? -55 : 55) : 0; wake(); }
-    if (pulled) flip();
+      const at = (s, a) => {
+        const out = 1 - Math.exp(-2.6 * a), d = r + far * .95 * s.reach * out * a ** .35, n = s.angle + s.turn * out;
+        return [x + Math.cos(n) * d, y + Math.sin(n) * d];
+      };
+      for (const s of sparks) {
+        const a = (time - .1 - s.born) / s.life;
+        if (a <= 0 || a >= 1) continue;
+        const [x1, y1] = at(s, a), [x0, y0] = at(s, Math.max(0, a - .022 * (1.3 - a)));
+        pen.strokeStyle = `rgba(${tone(a * 1.15)},${Math.min(1, a * 14) * (1 - a) ** .8})`;
+        pen.lineWidth = s.size * (1.25 - .5 * a);
+        pen.beginPath(); pen.moveTo(x0, y0); pen.lineTo(x1, y1); pen.stroke();
+      }
+      // Keep the sparks behind the switch.
+      pen.save();
+      pen.globalCompositeOperation = 'destination-out';
+      pen.fillStyle = '#000';
+      pen.beginPath(); pen.roundRect(box.left, box.top, box.width, box.height, box.height / 2); pen.fill();
+      pen.restore();
+      flight = requestAnimationFrame(step);
+    };
+    flight = requestAnimationFrame(step);
   };
 
-  let from = null, dragged = false, pulling = false;
-  grip.addEventListener('pointerdown', e => {
-    if (e.button || pulling) return;
-    from = [e.clientX, e.clientY];
+  let turn = 0, next = isDark();
+  const flip = () => {
+    next = !next;
+    const theme = next ? 'dark' : 'light';
+    try { localStorage.setItem('theme', theme); } catch {}
+    sky.setAttribute('aria-checked', next);
+    clearTimeout(turn);
+    if (calm.matches) { show(theme); moveTo(+next); return; }
+    moveTo(+next, 900);
+    fly(next);
+    turn = setTimeout(async () => {
+      if (!document.startViewTransition) return show(theme);
+      const change = document.startViewTransition(() => { root.classList.add('turning'); show(theme); });
+      try {
+        await change.ready;
+        root.animate({ opacity: [1, 0] }, { duration: 1000, easing: 'ease-in-out', fill: 'both', pseudoElement: '::view-transition-old(root)' });
+        await change.finished;
+      } catch {}
+      root.classList.remove('turning');
+    }, next ? 420 : 520);
+  };
+
+  // Tap it, press Enter or Space, or drag the moon across. Resting the mouse on it makes the moon lean over.
+  let from = null, dragged = false;
+  const settle = () => moveTo(+next, 350);
+  sky.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !from && !space) moveTo(next ? .86 : .2, 450); });
+  sky.addEventListener('pointerleave', () => { if (!from && goal !== +next) settle(); });
+  sky.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    from = [e.clientX, k];
     dragged = false;
-    grip.setPointerCapture(e.pointerId);
+    sky.setPointerCapture(e.pointerId);
   });
-  grip.addEventListener('pointermove', e => {
+  sky.addEventListener('pointermove', e => {
     if (!from) return;
-    const dx = e.clientX - from[0], dy = e.clientY - from[1];
-    if (!dragged && Math.hypot(dx, dy) < 5) return;
-    dragged = held = true;
-    // The string gives easily at first, then resists.
-    y = FAR * (1 - Math.exp(-Math.max(0, dy) / FAR));
-    x = 34 * Math.tanh(dx / 60);
-    vx = vy = 0;
-    if (calm.matches) draw(); else wake();
+    const dx = e.clientX - from[0];
+    if (!dragged && Math.abs(dx) < 4) return;
+    dragged = true;
+    cancelAnimationFrame(slide);
+    k = clamp(from[1] + dx / (sky.offsetHeight * 1.2));
+    place();
   });
   const letGo = e => {
     if (!from) return;
     from = null;
-    if (dragged) release(e.type === 'pointerup' && y > ENOUGH);
+    if (!dragged) return;
+    if (e.type === 'pointerup' && (k > .5) !== next) flip(); else settle();
   };
-  grip.addEventListener('pointerup', letGo);
-  grip.addEventListener('pointercancel', letGo);
-  // A tap, or Enter or Space, pulls the string for you.
-  grip.addEventListener('click', () => {
-    if (dragged) { dragged = false; return; }
-    if (pulling) return;
-    if (calm.matches) { flip(); return; }
-    pulling = held = true;
-    const start = performance.now();
-    const tug = now => {
-      const k = Math.min(1, (now - start) / 220);
-      y = 46 * k * k * (3 - 2 * k);
-      wake();
-      if (k < 1) requestAnimationFrame(tug); else { pulling = false; release(true); }
-    };
-    requestAnimationFrame(tug);
-  });
-
-  // Further down the page the lamp tucks up, leaving the end of the string to pull.
-  const tuck = () => {
-    lamp.style.setProperty('--header', `${top_.offsetHeight - 1}px`);
-    lamp.classList.toggle('up', scrollY > 90);
-  };
-  addEventListener('scroll', tuck, { passive: true });
-  addEventListener('resize', tuck);
-  tuck();
-  draw();
+  sky.addEventListener('pointerup', letGo);
+  sky.addEventListener('pointercancel', letGo);
+  sky.addEventListener('click', () => { if (dragged) dragged = false; else flip(); });
 }
 
 // Tab icon: a mask drawn in glowing dots, with a scan line passing over it for a few seconds.

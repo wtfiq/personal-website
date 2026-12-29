@@ -211,6 +211,8 @@ dialog ul,.prose ul{padding-left:20px;list-style:disc;display:grid;gap:8px}
 @media(max-width:760px){
   .js .burger{display:block}
   .js .menu{position:fixed;inset:64px 0 0;background:var(--bg);padding:24px 20px;flex-direction:column;align-items:stretch;overflow:auto;visibility:hidden}
+  /* The scrolled header confines the menu, so give it its own height. */
+  .js .menu{bottom:auto;height:calc(100dvh - 64px)}
   .js .menu.open{visibility:visible}
   .js .menu ul{flex-direction:column;gap:0;margin:0}
   .js .menu li a{min-height:64px;font-size:22px;color:var(--ink);border-bottom:1px solid var(--line)}
@@ -241,35 +243,44 @@ dialog ul,.prose ul{padding-left:20px;list-style:disc;display:grid;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* The lamp. Pull its string to switch between light and dark. It hangs from under the header. */
-.lamp{position:fixed;z-index:4;top:var(--header,64px);right:max(4px,calc(50% - 700px));width:84px;height:190px;pointer-events:none;clip-path:inset(0 -300px -400px -400px);view-transition-name:lamp}
-.lamp .hang{position:absolute;inset:0;transition:transform .5s cubic-bezier(.3,0,.2,1)}
-.lamp.up .hang{transform:translateY(-92px)}
-.lamp svg{position:absolute;inset:0;overflow:visible}
-.lamp .shade{fill:#d9775a}.lamp .shade-dark{fill:#b4573f}.lamp .cap,.lamp .wire{fill:#5d5468;stroke:#5d5468}
-.lamp .bulb{fill:#ffe9b8}
-.lamp .rope{fill:none;stroke:#a08a7c;stroke-width:2;stroke-linecap:round}
-.lamp .bead{fill:#f2c477;stroke:#b98a45;stroke-width:1.5}
-.lamp .glow{position:absolute;left:42px;top:66px;width:520px;height:520px;margin:-260px;border-radius:50%;background:radial-gradient(closest-side,rgb(246 200 120/.34),rgb(246 200 120/.12) 45%,transparent);transition:opacity .4s}
-.lamp.up .glow{opacity:0}
-:root[data-theme=dark] .lamp .glow{opacity:0}
-:root[data-theme=dark] .lamp .bulb{fill:#6d6676}
-:root[data-theme=dark] .lamp .shade{fill:#a65e49}:root[data-theme=dark] .lamp .shade-dark{fill:#7f4537}
-.lamp button{position:absolute;left:36px;top:80px;width:44px;height:58px;padding:0;border:0;background:none;pointer-events:auto;touch-action:none;cursor:grab}
-.lamp button:active{cursor:grabbing}
-.lamp .hint{position:absolute;left:58px;top:120px;transform:translateX(-50%);font-size:13px;white-space:nowrap;color:var(--soft);transition:opacity .3s}
-.lamp.up .hint,.lamp.used .hint{opacity:0}
+/* The sky switch: slide the moon over the sun for dark mode. --k runs from 0 (day) to 1 (eclipse). */
+.sky{--h:38px;--flare:0;position:relative;flex:none;width:calc(var(--h)*2.2);height:var(--h);padding:0;border:0;border-radius:99px;background:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent;view-transition-name:sky}
+.sky::after{content:"";position:absolute;inset:-8px -4px}
+.sky:focus-visible{border-radius:99px}
+.sky>*{position:absolute;border-radius:50%;pointer-events:none}
+.sky .track{inset:0;opacity:calc(1 - var(--k));border-radius:99px;background:linear-gradient(90deg,#dcdad6,#f4efe6 60%,#fff6dc);box-shadow:inset 0 2px 5px rgb(60 50 40/.38),inset 0 -1px 2px rgb(255 255 255/.9),0 1px 0 rgb(255 255 255/.7)}
+.sky .night{inset:0;border-radius:99px;opacity:var(--k);background:linear-gradient(90deg,#0c0d13,#15151c);box-shadow:inset 0 2px 5px #000,inset 0 -1px 1px rgb(255 255 255/.1)}
+/* Sunlight around the switch. It stays inside the page's width. */
+.js .top::after{content:"";position:absolute;inset:0 0 -210px;z-index:-1;pointer-events:none;opacity:calc(1 - var(--k,0));background:radial-gradient(240px at var(--sun,90%) 32px,rgb(255 214 110/.36),rgb(255 214 130/.13) 40%,transparent)}
+.js .top.stuck::after{background-size:100% 100%;bottom:0}
+.sky .sun{width:calc(var(--h)*.82);height:calc(var(--h)*.82);top:9%;right:calc(var(--h)*.09);background:radial-gradient(circle,#fffde6 35%,#fff3a6 78%,#ffe37a);box-shadow:0 0 calc(var(--h)*.3) rgb(255 220 110/.9)}
+.sky .sun::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffb45c 40%,#e8692a);opacity:var(--k)}
+.sky .corona{width:calc(var(--h)*.9);height:calc(var(--h)*.9);top:5%;right:calc(var(--h)*.05);opacity:max(calc((var(--k) - .82)*5.5),0);box-shadow:0 0 0 1.5px rgb(255 246 226/calc(.75 + .25*var(--flare))),0 0 calc(5px + 12px*var(--flare)) calc(1px + 3px*var(--flare)) rgb(255 238 205/calc(.42 + .5*var(--flare)))}
+.sky .moon{width:calc(var(--h)*.9);height:calc(var(--h)*.9);top:5%;left:calc(var(--h)*.05);translate:calc(var(--h)*1.2*var(--k)) 0;rotate:calc(24deg*var(--k));background:url(images/moon.webp) center/100%;box-shadow:0 2px 5px rgb(40 34 30/calc(.42*(1 - var(--k))))}
+.sky .moon::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 40%,#23242e,#0c0c12 75%);opacity:clamp(0,calc((var(--k) - .3)*1.75),.94)}
+/* Sparks fly over the whole page while it changes, then leave a few stars behind. */
+.space{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;view-transition-name:space}
+.js body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s;
+  background:radial-gradient(1.2px 1.2px at 40px 60px,#fff,transparent),radial-gradient(1px 1px at 190px 210px,#cfd3ff,transparent),radial-gradient(1.4px 1.4px at 320px 120px,#fff,transparent),radial-gradient(1px 1px at 90px 330px,#ffe9cf,transparent),radial-gradient(1px 1px at 400px 380px,#fff,transparent),radial-gradient(1.2px 1.2px at 255px 440px,#d9dcff,transparent);background-size:470px 490px}
+.js[data-theme=dark] body::before{opacity:.5}
 
-/* Light spreads from the bulb, or shrinks back into it. */
+/* Colours change at once underneath the fade. */
+.turning *,.turning ::before,.turning ::after{transition:none!important}
+/* The page fades from day to night, while the switch and the sparks keep moving. */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-.going-dark::view-transition-old(root){z-index:1}
-.going-dark::view-transition-new(root){z-index:0}
-::view-transition-old(lamp){display:none}
-::view-transition-new(lamp){animation:none}
+::view-transition-old(root){z-index:1}
+::view-transition-old(sky),::view-transition-old(space){display:none}
+::view-transition-new(sky),::view-transition-new(space){animation:none}
 
-/* Leave room beside the lamp where there is no spare margin. */
-@media(max-width:1390px) and (min-width:761px){.js :is(.hero,.opening){padding-right:72px}}
-@media(max-width:760px){.js .hero h1,.js .hero .lead{padding-right:64px}}
+@media(max-width:900px){.sky{--h:32px}}
+@media(max-width:760px){
+  .sky{--h:26px;margin-left:auto}
+  .sky::after{inset:-10px -4px}
+  .js .top .wrap{gap:8px}
+  .js .me{gap:8px}
+  .js .me span,.js .me small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .js .me small{font-size:12px}
+}
 
 /* Pictures start pale and gain colour. */
 
