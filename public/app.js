@@ -338,3 +338,28 @@ if (grid) {
   tuck();
   draw();
 }
+
+// Tab icon: a mask drawn in glowing dots, with a scan line passing over it for a few seconds.
+// favicon.png is the same mask fully lit. Browsers that can't change the icon keep showing that.
+const icon = $('link[rel=icon]');
+if (icon && !calm.matches) {
+  // Left half of the mask, mirrored below. # is the mask, W is an eye.
+  const half = ['...###', '..####', '.#####', '######', '######', '#W####', '#WW###', '#WWW##', '#WWWW#', '##WWW#', '.##W##', '.#####', '..####', '..####', '...###'];
+  const still = icon.href, art = document.createElement('canvas'), pen = art.getContext('2d');
+  art.width = art.height = 32;
+  const loop = 2160, began = performance.now();
+  const paint = setInterval(() => {
+    const time = performance.now() - began;
+    if (time > loop * 2.4) { clearInterval(paint); icon.type = 'image/png'; icon.href = still; return; }
+    pen.clearRect(0, 0, 32, 32);
+    pen.fillStyle = '#07080c';
+    pen.beginPath(); pen.roundRect(0, 0, 32, 32, 6); pen.fill();
+    half.forEach((row, y) => [...row, ...[...row].reverse()].forEach((dot, x) => {
+      if (dot === '.') return;
+      const glow = (1 - ((time / loop - y / 16) % 1 + 1) % 1) ** 1.6;
+      pen.fillStyle = dot === 'W' ? `rgba(255,255,255,${.5 + .5 * glow})` : `rgba(255,48,58,${.2 + .8 * glow})`;
+      pen.fillRect((x + 2) * 2, y * 2 + 1, 1.9, 1.9);
+    }));
+    icon.href = art.toDataURL();
+  }, 90);
+}
