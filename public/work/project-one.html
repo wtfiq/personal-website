@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: title and description, shown in search results and browser tabs -->
+  <title>Project one - Your name</title>
+  <meta name="description" content="Selected projects, experience and ways to get in touch.">
+  <meta name="robots" content="noindex"> <!-- DRAFT: delete this line before sharing the site -->
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="case red">
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="draft">Draft site with placeholder text</p> <!-- DRAFT: delete this line before sharing the site -->
+
+  <header class="top">
+    <div class="wrap">
+      <!-- EDIT: your name, what you do, and a photo in place of me.svg -->
+      <a class="me" href="../index.html"><img src="../images/me.svg" alt="" width="34" height="34"><span>Your name<small>What you do</small></span></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+      <nav class="menu" id="menu" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#work" aria-current="page">Work</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#about">About</a></li>
+        </ul>
+        <!-- EDIT: your city and time zone, for example data-zone="Europe/London" -->
+        <span class="clock" data-city="Your city" data-zone="UTC"></span>
+        <a class="pill" href="../index.html#contact">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero">
+      <!-- EDIT: project summary -->
+      <div class="copy">
+        <h1>Project one</h1>
+        <p class="lead">One or two lines on what this is and who it was for.</p>
+        <dl class="info"><dt>Year</dt><dd>When</dd><dt>Client</dt><dd>Who it was for</dd><dt>Role</dt><dd>What you did</dd><dt>Tools</dt><dd>What you used</dd></dl>
+      </div>
+      <img src="../images/lamp.svg" alt="" width="480" height="300">
+    </div>
+
+    <!-- EDIT: the story -->
+    <article class="prose">
+      <!-- Replace this box with <img src="../images/your-file.jpg" alt="What it shows"> -->
+      <div class="shot">Screenshot to come</div>
+      <p>A short opening: what the project was and why it mattered.</p>
+      <h2>My role</h2>
+      <ul><li>What you were responsible for</li><li>Who you worked with</li></ul>
+      <h2>The challenge</h2>
+      <p>What was wrong or missing, and what made it hard.</p>
+      <h2>The approach</h2>
+      <p>What you tried, what you decided and why.</p>
+      <h2>The outcome</h2>
+      <p>What changed. Use real numbers if you have them.</p>
+      <div class="next"><a class="link" href="../index.html#work">All work</a><a class="link" href="project-two.html">Next: Project two</a></div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>Your name</span><a href="#main">Back to top</a></div> <!-- EDIT -->
+  </footer>
+
+  <script src="../app.js"></script>
+</body>
+</html>

@@ -3,173 +3,291 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- EDIT: page title and description, shown in search results and browser tabs -->
+  <!-- EDIT: title and description, shown in search results and browser tabs -->
   <title>Your name</title>
-  <meta name="description" content="Selected projects, a short introduction and ways to get in touch.">
+  <meta name="description" content="Selected projects, experience and ways to get in touch.">
   <meta name="robots" content="noindex"> <!-- DRAFT: delete this line before sharing the site -->
-  <meta name="theme-color" content="#f9c62f">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <!-- The drawings, used on the shelf and again in each project. Light comes from the left. -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="lamp" viewBox="0 0 200 220">
-      <path d="M52 220a48 26 0 0 1 96 0z" fill="#2746cf"/><path d="M112 195a48 26 0 0 1 36 25h-30z" fill="#1a319b"/>
-      <rect x="95" y="104" width="10" height="94" fill="#3d0f20"/>
-      <ellipse cx="100" cy="112" rx="24" ry="14" fill="#fffaf0"/>
-      <path d="M66 20h68l38 92H28z" fill="#e8472b"/><path d="M112 20h22l38 92h-42z" fill="#bd2f1b"/>
-      <path d="M66 20h9l-34 92H28z" fill="#ff7d5c"/>
-      <rect x="88" y="8" width="24" height="12" rx="4" fill="#3d0f20"/>
-    </symbol>
-    <symbol id="radio" viewBox="0 0 200 220">
-      <path d="M136 92 170 14" stroke="#3d0f20" stroke-width="5" stroke-linecap="round"/><circle cx="170" cy="14" r="6" fill="#e8472b"/>
-      <rect x="28" y="210" width="22" height="10" fill="#3d0f20"/><rect x="150" y="210" width="22" height="10" fill="#3d0f20"/>
-      <rect x="10" y="90" width="180" height="122" rx="18" fill="#ffb9cc"/>
-      <path d="M172 90a18 18 0 0 1 18 18v86a18 18 0 0 1-18 18h-10V90z" fill="#ee8fa9"/>
-      <circle cx="68" cy="151" r="42" fill="#3d0f20"/><circle cx="68" cy="151" r="31" fill="#7a2338"/><circle cx="68" cy="151" r="11" fill="#3d0f20"/>
-      <rect x="122" y="110" width="54" height="30" rx="5" fill="#fffaf0"/><path d="M130 125h38M154 114v22" stroke="#e8472b" stroke-width="3"/>
-      <circle cx="134" cy="174" r="12" fill="#f9c62f"/><circle cx="166" cy="174" r="12" fill="#f9c62f"/>
-      <path d="M134 174v-10M166 174l7-7" stroke="#3d0f20" stroke-width="4" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="vase" viewBox="0 0 200 220">
-      <path d="M100 124C98 90 104 70 96 44M102 124c4-26 18-40 40-48M98 124c-4-20-18-32-38-36" fill="none" stroke="#1f6b45" stroke-width="6" stroke-linecap="round"/>
-      <path d="M102 98c20 4 34-4 40-20-20-2-36 4-40 20z" fill="#2f8f5b"/>
-      <g fill="#e8472b"><circle cx="96" cy="18" r="15"/><circle cx="74" cy="34" r="15"/><circle cx="82" cy="59" r="15"/><circle cx="110" cy="59" r="15"/><circle cx="118" cy="34" r="15"/></g><circle cx="96" cy="41" r="12" fill="#3d0f20"/>
-      <circle cx="148" cy="74" r="15" fill="#ff7d5c"/><circle cx="54" cy="86" r="13" fill="#ff7d5c"/>
-      <path d="M78 116h44v18c0 14 30 22 30 50 0 20-12 36-26 36H74c-14 0-26-16-26-36 0-28 30-36 30-50z" fill="#2746cf"/>
-      <path d="M106 116h16v18c0 14 30 22 30 50 0 20-12 36-26 36h-16c14-8 20-22 20-38 0-26-24-32-24-48z" fill="#1a319b"/>
-      <path d="M62 184c0-12 8-20 16-28" fill="none" stroke="#7f95ff" stroke-width="7" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="camera" viewBox="0 0 200 220">
-      <path d="M68 104l10-24h44l10 24z" fill="#fffaf0"/><path d="M108 80h14l10 24h-20z" fill="#dccfb8"/>
-      <rect x="28" y="92" width="26" height="14" rx="4" fill="#e8472b"/>
-      <rect x="10" y="102" width="180" height="118" rx="14" fill="#fffaf0"/>
-      <path d="M10 128h180v66H10z" fill="#e8472b"/><path d="M160 128h30v66h-30z" fill="#bd2f1b"/>
-      <circle cx="100" cy="161" r="48" fill="#fffaf0"/><circle cx="100" cy="161" r="40" fill="#7a2338"/><circle cx="100" cy="161" r="27" fill="#2746cf"/>
-      <path d="M84 157a17 17 0 0 1 14-13" fill="none" stroke="#a9b8ff" stroke-width="6" stroke-linecap="round"/>
-      <rect x="152" y="109" width="24" height="12" rx="3" fill="#2746cf"/>
-    </symbol>
-  </svg>
-
-  <a class="skip" href="#work">Skip to projects</a>
+  <a class="skip" href="#main">Skip to content</a>
   <p class="draft">Draft site with placeholder text</p> <!-- DRAFT: delete this line before sharing the site -->
 
-  <header>
+  <header class="top">
     <div class="wrap">
-      <a class="name" href="#top">Your name</a> <!-- EDIT -->
-      <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <!-- EDIT: your name, what you do, and a photo in place of me.svg -->
+      <a class="me" href="#main"><img src="images/me.svg" alt="" width="34" height="34"><span>Your name<small>What you do</small></span></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+      <nav class="menu" id="menu" aria-label="Main">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+        <!-- EDIT: your city and time zone, for example data-zone="Europe/London" -->
+        <span class="clock" data-city="Your city" data-zone="UTC"></span>
+        <a class="pill" href="#contact">Get in touch</a>
+      </nav>
     </div>
   </header>
 
-  <main id="top">
-    <div class="wrap intro">
-      <!-- EDIT: your name, and what you do -->
-      <h1>Your name</h1>
-      <p>What you do, in one sentence. Pick something off the shelf to see the work.</p>
+  <main id="main">
+    <div class="wrap hero">
+      <!-- EDIT: your introduction -->
+      <div class="copy">
+        <h1>What you do, in one short line.</h1>
+        <p class="lead">A sentence on the kind of work you do and who you do it for.</p>
+        <p class="soft">A line on your experience or the fields you've worked in.</p>
+        <div class="act"><a class="pill" href="#contact">Get in touch</a><span class="small soft">What you're open to right now</span></div>
+      </div>
+      <img src="images/hero.svg" alt="" width="560" height="420">
     </div>
 
-    <nav id="work" aria-label="Projects">
-      <!-- EDIT: project names -->
-      <ul class="shelf">
-        <li class="ledge"><a href="#project-1"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#lamp"/></svg><span>Project one</span></a></li>
-        <li class="ledge"><a href="#project-2"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#radio"/></svg><span>Project two</span></a></li>
-        <li class="ledge"><a href="#project-3"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#vase"/></svg><span>Project three</span></a></li>
-        <li class="ledge"><a href="#project-4"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#camera"/></svg><span>Project four</span></a></li>
+    <!-- EDIT: three real results. Delete this list if you'd rather not show any. -->
+    <div class="wrap">
+      <ul class="facts">
+        <li><a class="red" href="#study-one"><b>A result</b><span>what it measures, in a few words</span><span class="small soft">Project one</span></a></li>
+        <li><a class="blue" href="#study-two"><b>A result</b><span>what it measures, in a few words</span><span class="small soft">Project two</span></a></li>
+        <li><a class="plum" href="#study-three"><b>A result</b><span>what it measures, in a few words</span><span class="small soft">Project three</span></a></li>
       </ul>
-      <div class="under"></div>
-    </nav>
+    </div>
 
-    <!-- EDIT: project 1 -->
-    <section class="project pink" id="project-1" aria-labelledby="title-1">
-      <div class="wrap">
-        <svg class="art" viewBox="0 0 200 220" aria-hidden="true"><use href="#lamp"/></svg>
-        <div class="text">
-          <h2 id="title-1">Project one</h2>
-          <p class="lead">One line on what this is and who it was for.</p>
-          <p>Two or three sentences on the problem, what you made and what changed because of it.</p>
-          <dl>
-            <div><dt>Role</dt><dd>What you did</dd></div>
-            <div><dt>Year</dt><dd>When</dd></div>
-          </dl>
-          <p>Link to come</p>
-        </div>
-      </div>
+    <!-- EDIT: case studies. Each card opens a page in the work folder. -->
+    <section class="wrap" id="work">
+      <div class="head"><h2>Case studies</h2><p class="soft">The problems, my role and the work behind them.</p></div>
+      <ul class="cards">
+        <li class="card study red" id="study-one">
+          <img src="images/lamp.svg" alt="" width="480" height="300">
+          <p class="small">Client, year</p>
+          <h3><span class="t">Project one</span></h3>
+          <p>One or two lines on what this is and who it was for.</p>
+          <p><b>Problem solved:</b> what was wrong, and what you did about it.</p>
+          <a class="link" href="work/project-one.html" aria-label="Read the case study: Project one">Read the case study</a>
+        </li>
+        <li class="card study blue" id="study-two">
+          <img src="images/radio.svg" alt="" width="480" height="300">
+          <p class="small">Client, year</p>
+          <h3><span class="t">Project two</span></h3>
+          <p>One or two lines on what this is and who it was for.</p>
+          <p><b>Problem solved:</b> what was wrong, and what you did about it.</p>
+          <a class="link" href="work/project-two.html" aria-label="Read the case study: Project two">Read the case study</a>
+        </li>
+        <li class="card study plum" id="study-three">
+          <img src="images/camera.svg" alt="" width="480" height="300">
+          <p class="small">Client, year</p>
+          <h3><span class="t">Project three</span></h3>
+          <p>One or two lines on what this is and who it was for.</p>
+          <p><b>Problem solved:</b> what was wrong, and what you did about it.</p>
+          <a class="link" href="work/project-three.html" aria-label="Read the case study: Project three">Read the case study</a>
+        </li>
+      </ul>
     </section>
 
-    <!-- EDIT: project 2 -->
-    <section class="project blue" id="project-2" aria-labelledby="title-2">
-      <div class="wrap">
-        <svg class="art" viewBox="0 0 200 220" aria-hidden="true"><use href="#radio"/></svg>
-        <div class="text">
-          <h2 id="title-2">Project two</h2>
-          <p class="lead">One line on what this is and who it was for.</p>
-          <p>Two or three sentences on the problem, what you made and what changed because of it.</p>
-          <dl>
-            <div><dt>Role</dt><dd>What you did</dd></div>
-            <div><dt>Year</dt><dd>When</dd></div>
-          </dl>
-          <p>Link to come</p>
-        </div>
+    <!-- EDIT: more projects. data-type decides which filters show a card; use one or more of design, development, brand. -->
+    <section class="wrap">
+      <div class="head"><h2>More projects</h2><p class="soft">Smaller pieces and side work.</p></div>
+      <div class="filters" role="group" aria-label="Filter projects" hidden>
+          <button class="pill" data-type="all" aria-pressed="true">All</button>
+          <button class="pill" data-type="design" aria-pressed="false">Design</button>
+          <button class="pill" data-type="development" aria-pressed="false">Development</button>
+          <button class="pill" data-type="brand" aria-pressed="false">Brand</button>
       </div>
+      <p class="count small soft" aria-live="polite"></p>
+      <ul class="cards" id="projects">
+        <li class="card" data-type="design">
+          <p class="small">Design</p>
+          <h3>Project four</h3>
+          <p>One line on what this is.</p>
+          <button class="link open" aria-haspopup="dialog" aria-label="View details: Project four">View details</button>
+          <dialog aria-labelledby="name-four">
+            <header><h2 id="name-four">Project four</h2><button class="close" aria-label="Close">&times;</button></header>
+            <div class="body">
+              <p class="soft">Two or three sentences on the project.</p>
+              <dl class="info"><dt>Client</dt><dd>Who it was for</dd><dt>Role</dt><dd>What you did</dd><dt>Year</dt><dd>When</dd></dl>
+              <p class="soft">Link to come</p>
+            </div>
+          </dialog>
+        </li>
+        <li class="card" data-type="development">
+          <p class="small">Development</p>
+          <h3>Project five</h3>
+          <p>One line on what this is.</p>
+          <button class="link open" aria-haspopup="dialog" aria-label="View details: Project five">View details</button>
+          <dialog aria-labelledby="name-five">
+            <header><h2 id="name-five">Project five</h2><button class="close" aria-label="Close">&times;</button></header>
+            <div class="body">
+              <p class="soft">Two or three sentences on the project.</p>
+              <dl class="info"><dt>Client</dt><dd>Who it was for</dd><dt>Role</dt><dd>What you did</dd><dt>Year</dt><dd>When</dd></dl>
+              <p class="soft">Link to come</p>
+            </div>
+          </dialog>
+        </li>
+        <li class="card" data-type="brand">
+          <p class="small">Brand</p>
+          <h3>Project six</h3>
+          <p>One line on what this is.</p>
+          <button class="link open" aria-haspopup="dialog" aria-label="View details: Project six">View details</button>
+          <dialog aria-labelledby="name-six">
+            <header><h2 id="name-six">Project six</h2><button class="close" aria-label="Close">&times;</button></header>
+            <div class="body">
+              <p class="soft">Two or three sentences on the project.</p>
+              <dl class="info"><dt>Client</dt><dd>Who it was for</dd><dt>Role</dt><dd>What you did</dd><dt>Year</dt><dd>When</dd></dl>
+              <p class="soft">Link to come</p>
+            </div>
+          </dialog>
+        </li>
+        <li class="card" data-type="design development">
+          <p class="small">Design, Development</p>
+          <h3>Project seven</h3>
+          <p>One line on what this is.</p>
+          <button class="link open" aria-haspopup="dialog" aria-label="View details: Project seven">View details</button>
+          <dialog aria-labelledby="name-seven">
+            <header><h2 id="name-seven">Project seven</h2><button class="close" aria-label="Close">&times;</button></header>
+            <div class="body">
+              <p class="soft">Two or three sentences on the project.</p>
+              <dl class="info"><dt>Client</dt><dd>Who it was for</dd><dt>Role</dt><dd>What you did</dd><dt>Year</dt><dd>When</dd></dl>
+              <p class="soft">Link to come</p>
+            </div>
+          </dialog>
+        </li>
+        <li class="card" data-type="design">
+          <p class="small">Design</p>
+          <h3>Project eight</h3>
+          <p>One line on what this is.</p>
+          <button class="link open" aria-haspopup="dialog" aria-label="View details: Project eight">View details</button>
+          <dialog aria-labelledby="name-eight">
+            <header><h2 id="name-eight">Project eight</h2><button class="close" aria-label="Close">&times;</button></header>
+            <div class="body">
+              <p class="soft">Two or three sentences on the project.</p>
+              <dl class="info"><dt>Client</dt><dd>Who it was for</dd><dt>Role</dt><dd>What you did</dd><dt>Year</dt><dd>When</dd></dl>
+              <p class="soft">Link to come</p>
+            </div>
+          </dialog>
+        </li>
+        <li class="card" data-type="development">
+          <p class="small">Development</p>
+          <h3>Project nine</h3>
+          <p>One line on what this is.</p>
+          <button class="link open" aria-haspopup="dialog" aria-label="View details: Project nine">View details</button>
+          <dialog aria-labelledby="name-nine">
+            <header><h2 id="name-nine">Project nine</h2><button class="close" aria-label="Close">&times;</button></header>
+            <div class="body">
+              <p class="soft">Two or three sentences on the project.</p>
+              <dl class="info"><dt>Client</dt><dd>Who it was for</dd><dt>Role</dt><dd>What you did</dd><dt>Year</dt><dd>When</dd></dl>
+              <p class="soft">Link to come</p>
+            </div>
+          </dialog>
+        </li>
+        <li class="card" data-type="brand">
+          <p class="small">Brand</p>
+          <h3>Project ten</h3>
+          <p>One line on what this is.</p>
+          <button class="link open" aria-haspopup="dialog" aria-label="View details: Project ten">View details</button>
+          <dialog aria-labelledby="name-ten">
+            <header><h2 id="name-ten">Project ten</h2><button class="close" aria-label="Close">&times;</button></header>
+            <div class="body">
+              <p class="soft">Two or three sentences on the project.</p>
+              <dl class="info"><dt>Client</dt><dd>Who it was for</dd><dt>Role</dt><dd>What you did</dd><dt>Year</dt><dd>When</dd></dl>
+              <p class="soft">Link to come</p>
+            </div>
+          </dialog>
+        </li>
+        <li class="card" data-type="design brand">
+          <p class="small">Design, Brand</p>
+          <h3>Project eleven</h3>
+          <p>One line on what this is.</p>
+          <button class="link open" aria-haspopup="dialog" aria-label="View details: Project eleven">View details</button>
+          <dialog aria-labelledby="name-eleven">
+            <header><h2 id="name-eleven">Project eleven</h2><button class="close" aria-label="Close">&times;</button></header>
+            <div class="body">
+              <p class="soft">Two or three sentences on the project.</p>
+              <dl class="info"><dt>Client</dt><dd>Who it was for</dd><dt>Role</dt><dd>What you did</dd><dt>Year</dt><dd>When</dd></dl>
+              <p class="soft">Link to come</p>
+            </div>
+          </dialog>
+        </li>
+      </ul>
+      <div class="more" hidden><button class="pill plain">Show all</button></div>
     </section>
 
-    <!-- EDIT: project 3 -->
-    <section class="project paper" id="project-3" aria-labelledby="title-3">
-      <div class="wrap">
-        <svg class="art" viewBox="0 0 200 220" aria-hidden="true"><use href="#vase"/></svg>
-        <div class="text">
-          <h2 id="title-3">Project three</h2>
-          <p class="lead">One line on what this is and who it was for.</p>
-          <p>Two or three sentences on the problem, what you made and what changed because of it.</p>
-          <dl>
-            <div><dt>Role</dt><dd>What you did</dd></div>
-            <div><dt>Year</dt><dd>When</dd></div>
-          </dl>
-          <p>Link to come</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- EDIT: project 4 -->
-    <section class="project dark" id="project-4" aria-labelledby="title-4">
-      <div class="wrap">
-        <svg class="art" viewBox="0 0 200 220" aria-hidden="true"><use href="#camera"/></svg>
-        <div class="text">
-          <h2 id="title-4">Project four</h2>
-          <p class="lead">One line on what this is and who it was for.</p>
-          <p>Two or three sentences on the problem, what you made and what changed because of it.</p>
-          <dl>
-            <div><dt>Role</dt><dd>What you did</dd></div>
-            <div><dt>Year</dt><dd>When</dd></div>
-          </dl>
-          <p>Link to come</p>
+    <!-- EDIT: your roles, newest first. Keep one link and one circle for each. -->
+    <section class="wrap" id="experience">
+      <div class="head"><h2>Experience</h2><p class="soft">Most recent first.</p></div>
+      <div class="path">
+        <nav class="rail" aria-label="Roles">
+          <svg viewBox="0 0 230 150" aria-hidden="true"><path d="M40 132C90 150 200 134 170 104S70 92 120 62 170 52 196 24" fill="none" stroke="#c9ccd2" stroke-width="2" stroke-dasharray="5 5"/><circle class="stop" cx="196" cy="24" r="7" fill="#fff" stroke="#5a5e66" stroke-width="2"/><circle class="stop" cx="120" cy="62" r="7" fill="#fff" stroke="#5a5e66" stroke-width="2"/><circle class="stop" cx="170" cy="104" r="7" fill="#fff" stroke="#5a5e66" stroke-width="2"/><circle class="stop" cx="40" cy="132" r="7" fill="#fff" stroke="#5a5e66" stroke-width="2"/><g class="dot" style="transform:translate(196px,24px)"><circle r="12" fill="#2746cf"/><circle r="4" fill="#fff"/></g></svg>
+          <ol>
+            <li><a href="#job-1">Latest role</a></li>
+            <li><a href="#job-2">Previous role</a></li>
+            <li><a href="#job-3">Earlier role</a></li>
+            <li><a href="#job-4">Where it began</a></li>
+          </ol>
+        </nav>
+        <div class="jobs">
+          <article id="job-1">
+            <p class="small soft">Start - now</p>
+            <h3>Latest role</h3>
+            <p>Your title, where you worked</p>
+            <ul>
+              <li>Something you were responsible for.</li>
+              <li>Something you made or improved, and what changed.</li>
+              <li>Who you worked with, or the tools you used.</li>
+            </ul>
+          </article>
+          <article id="job-2">
+            <p class="small soft">Start - end</p>
+            <h3>Previous role</h3>
+            <p>Your title, where you worked</p>
+            <ul>
+              <li>Something you were responsible for.</li>
+              <li>Something you made or improved, and what changed.</li>
+              <li>Who you worked with, or the tools you used.</li>
+            </ul>
+          </article>
+          <article id="job-3">
+            <p class="small soft">Start - end</p>
+            <h3>Earlier role</h3>
+            <p>Your title, where you worked</p>
+            <ul>
+              <li>Something you were responsible for.</li>
+              <li>Something you made or improved, and what changed.</li>
+              <li>Who you worked with, or the tools you used.</li>
+            </ul>
+          </article>
+          <article id="job-4">
+            <p class="small soft">Start - end</p>
+            <h3>Where it began</h3>
+            <p>Your title, where you worked</p>
+            <ul>
+              <li>Something you were responsible for.</li>
+              <li>Something you made or improved, and what changed.</li>
+              <li>Who you worked with, or the tools you used.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- EDIT: about you -->
-    <div class="about" id="about">
-      <div class="wrap">
-        <h2>About</h2>
-        <div class="copy">
-          <p>A sentence or two on who you are and the kind of work you like doing.</p>
-          <p>A line on what you're doing now, or what you'd like to be asked about.</p>
-        </div>
-      </div>
-    </div>
+    <section class="wrap end" id="about">
+      <h2>About</h2>
+      <div><p>A sentence or two on who you are and the kind of work you like doing.</p><p class="soft">A line on what you do outside work, if you want one.</p></div>
+    </section>
+
+    <!-- EDIT: only add contact details you're happy to make public -->
+    <section class="wrap end" id="contact">
+      <h2>Get in touch</h2>
+      <div><p>A line on what people should contact you about.</p><ul class="soft" style="list-style:none;padding:0"><li>Your email</li><li>Your social link</li></ul></div>
+    </section>
   </main>
 
-  <!-- EDIT: only add contact details you're happy to make public -->
-  <footer id="contact">
-    <div class="wrap">
-      <h2>Contact</h2>
-      <ul class="links">
-        <li>Your email</li>
-        <li>Your social link</li>
-      </ul>
-    </div>
+  <footer>
+    <div class="wrap"><span>Your name</span><a href="#main">Back to top</a></div> <!-- EDIT -->
   </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>
