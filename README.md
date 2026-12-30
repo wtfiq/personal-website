@@ -18,6 +18,7 @@ A portfolio in plain HTML, CSS and a little JavaScript, with nothing to build.
 - **Case studies:** each has a card in `work.html`, an entry in the project list in `index.html` and a page in `work/`.
 - **More projects:** copy a card in `work.html`. Give the card a new `id`, and give its pop-up title a new `id` matched by `aria-labelledby`. A link to `work.html#card-id` opens that pop-up.
 - **Experience:** each entry in `work.html` has an `<article>`, a link in the list and a platform in the drawing, all in the same order. The career section in `index.html` lists the same places, oldest first.
+- **Link preview:** the `og:` lines at the top of each page set the title, text and picture (`public/images/share.jpg`, 1200 by 630) shown when the link is shared. They need the full site address, so change it there if the address changes.
 - **Counting numbers:** `data-count` is the number to count to. The text inside is what it ends on.
 
 ## Pictures and motion
