@@ -135,7 +135,6 @@ const jobs = $$('.jobs article');
 if (jobs.length) {
   const links = $$('.rail a'), plats = $$('.plat'), walker = $('.walker'), body = $('.walker .body');
   const spots = plats.map(p => $('.face-top', p).getAttribute('d').match(/-?\d+/g).map(Number)).map(d => [d[0], d[1] + 13]);
-  const tones = jobs.map(j => `var(--${j.classList[0]})`);
   let now = -1, here = spots[0], walk = 0, chosen = 0, until = 0;
   const go = to => {
     cancelAnimationFrame(walk);
@@ -152,17 +151,13 @@ if (jobs.length) {
   };
   const read = () => {
     let next = 0;
-    const box = $('.jobs').getBoundingClientRect(), tops = jobs.map(job => job.getBoundingClientRect().top);
-    // Side by side, roles are stepped through by how far the section has been read.
-    if (tops[0] === tops[1]) next = Math.min(jobs.length - 1, Math.floor(clamp((innerHeight * 0.25 - box.top) / box.height) * jobs.length));
-    else tops.forEach((top, i) => { if (top < innerHeight * 0.4) next = i; });
+    const tops = jobs.map(job => job.getBoundingClientRect().top);
+    tops.forEach((top, i) => { if (top < innerHeight * 0.4) next = i; });
     if (performance.now() < until) next = chosen;
     if (next === now) return;
     now = next;
-    [links, plats, jobs].forEach(set => set.forEach((el, i) => el.style.setProperty('--accent', tones[i])));
     links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     plats.forEach((p, i) => p.classList.toggle('on', i === now));
-    jobs.forEach((j, i) => j.classList.toggle('now', i === now));
     go(spots[now]);
   };
   links.forEach((link, i) => link.addEventListener('click', () => { chosen = i; until = performance.now() + 1200; read(); }));
@@ -171,39 +166,40 @@ if (jobs.length) {
   read();
 }
 
-// Projects: filter by type, and show the first six until asked for more.
-const grid = $('#projects');
-if (grid) {
-  const FIRST = 6;
-  const cards = $$('.card', grid), buttons = $$('.filters button'), more = $('.more');
-  let type = 'all', all = false;
-  const show = () => {
-    const match = cards.filter(c => type === 'all' || c.dataset.type.split(' ').includes(type));
-    const visible = all ? match : match.slice(0, FIRST);
-    cards.forEach(c => { c.hidden = !visible.includes(c); });
-    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.type === type));
-    $('.count').textContent = `Showing ${visible.length} of ${match.length} projects`;
-    more.hidden = visible.length === match.length;
-    $('button', more).textContent = `Show all ${match.length}`;
-  };
-  buttons.forEach(b => { b.onclick = () => { type = b.dataset.type; all = false; show(); }; });
-  $('button', more).onclick = () => {
-    const next = cards.filter(c => !c.hidden).length;
-    all = true;
-    show();
-    $('button', cards.filter(c => !c.hidden)[next])?.focus();
-  };
-  $('.filters').hidden = false;
-  show();
+// More projects: each card opens a pop-up. A link to a card's id opens it straight away.
+$$('.card dialog').forEach(box => {
+  const card = box.closest('.card');
+  const open = () => { box.showModal(); document.body.classList.add('locked'); };
+  $('.open', card).onclick = open;
+  $('.close', box).onclick = () => box.close();
+  box.onclick = e => { if (e.target === box) box.close(); };
+  box.addEventListener('close', () => document.body.classList.remove('locked'));
+  const linked = () => { if (location.hash === '#' + card.id && !box.open) open(); };
+  addEventListener('hashchange', linked);
+  linked();
+});
 
-  cards.forEach(card => {
-    const box = $('dialog', card);
-    if (!box) return;
-    $('.open', card).onclick = () => { box.showModal(); document.body.classList.add('locked'); };
-    $('.close', box).onclick = () => box.close();
-    box.onclick = e => { if (e.target === box) box.close(); };
-    box.addEventListener('close', () => document.body.classList.remove('locked'));
-  });
+// Email: a button that copies the address, and says so.
+{
+  const acts = $('[data-email]'), copy = document.createElement('button');
+  const icon = d => `<svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
+  const ready = `${icon('M8 7h7a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM4 13V5a1 1 0 0 1 1-1h8')}<span aria-live="polite">Copy</span>`;
+  copy.className = 'button quiet';
+  copy.type = 'button';
+  copy.innerHTML = ready;
+  let back = 0;
+  copy.onclick = async () => {
+    let said = 'Copied';
+    try { await navigator.clipboard.writeText(acts.dataset.email); } catch {
+      // Not allowed to copy, so select the address, ready to copy by hand.
+      getSelection().selectAllChildren($('a', acts));
+      said = 'Selected';
+    }
+    copy.innerHTML = `${icon('M4 10.500l4 4 8-9')}<span aria-live="polite">${said}</span>`;
+    clearTimeout(back);
+    back = setTimeout(() => { copy.innerHTML = ready; }, 2000);
+  };
+  if (navigator.clipboard) acts.append(copy);
 }
 
 // The sky switch: the moon slides over the sun for dark mode, and away again for light.

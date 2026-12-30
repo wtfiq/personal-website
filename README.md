@@ -4,20 +4,20 @@ A portfolio in plain HTML, CSS and a little JavaScript, with nothing to build.
 
 | File | What it is |
 |---|---|
-| `public/index.html` | Home: opening scene, projects painted on scroll, tools, journey, about, contact |
-| `public/work.html` | Work: results, experience, case studies, more projects, contact |
+| `public/index.html` | Home: opening scene, projects painted on scroll, tools, career, about, contact |
+| `public/work.html` | Work: case studies, more projects, experience, contact |
 | `public/work/` | One page for each case study |
-| `public/style.css` | The look, including the colours at the top |
-| `public/app.js` | Phone menu, clock, scroll animations, the dark mode switch, project filters and pop-ups |
+| `public/style.css` | The look. Sizes and colours are at the top, and explained in `DESIGN.md` |
+| `public/app.js` | Phone menu, clock, scroll animations, the dark mode switch, pop-ups and the copy button |
 | `public/favicon.png` | The still tab icon |
 | `public/images/` | Profile photo and the sketch pictures |
 
 ## Change the content
 
-- **Name, role and clock:** these are in the header of every page, so change them in all of them.
+- **Name, email and clock:** the name is in the header of every page, and the email and clock are at the bottom, so change them in all of them. The email appears three times in each: the link, its text and `data-email`.
 - **Case studies:** each has a card in `work.html`, an entry in the project list in `index.html` and a page in `work/`.
-- **More projects:** copy a card in `work.html` and give its pop-up title a new `id`, matched by `aria-labelledby`. `data-type` sets which filters show it: `security`, `wireless`, `infrastructure`, or several separated by spaces.
-- **Experience:** each entry in `work.html` has an `<article>`, a link in the list and a platform in the drawing, all in the same order. The journey in `index.html` lists the same places, oldest first.
+- **More projects:** copy a card in `work.html`. Give the card a new `id`, and give its pop-up title a new `id` matched by `aria-labelledby`. A link to `work.html#card-id` opens that pop-up.
+- **Experience:** each entry in `work.html` has an `<article>`, a link in the list and a platform in the drawing, all in the same order. The career section in `index.html` lists the same places, oldest first.
 - **Counting numbers:** `data-count` is the number to count to. The text inside is what it ends on.
 
 ## Pictures and motion
